@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fbf3e4;
+    color: #26181a;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #d4a64a;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft bokeh orbs matching the acoustic stage mood */
+.bokeh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(2px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 165, 0.42) 0%,
+    rgba(212, 166, 74, 0.14) 55%,
+    transparent 75%
+  );
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
