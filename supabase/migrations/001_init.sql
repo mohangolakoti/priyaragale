@@ -109,6 +109,13 @@ ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.tickets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
 
+-- Server-side Supabase clients use service_role; RLS bypass does not replace SQL grants.
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.orders, public.tickets TO service_role;
+GRANT SELECT ON TABLE public.admins TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.ticket_serial_seq TO service_role;
+GRANT EXECUTE ON FUNCTION public.finalize_paid_order(UUID, TEXT) TO service_role;
+
 -- 5. Private Storage bucket for ticket PDFs
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('tickets', 'tickets', FALSE)
