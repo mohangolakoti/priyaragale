@@ -26,20 +26,20 @@ export async function POST(req: Request) {
     const tokenInput = parsed.data.qr_token;
     const supabase = getSupabaseAdmin();
 
-    // Support scanning either the raw qr_token OR a full /ticket/<token> URL
-    let qrToken = tokenInput;
+    // Support scanning either a full /ticket/<token> URL, a raw qr_token, or a manual serial (e.g. PR2027-000001)
+    let lookupValue = tokenInput;
     if (tokenInput.includes("/ticket/")) {
       const part = tokenInput.split("/ticket/")[1];
       if (part) {
-        qrToken = decodeURIComponent(part.split(/[?#]/)[0]);
+        lookupValue = decodeURIComponent(part.split(/[?#]/)[0]);
       }
     }
 
-    const { data: ticketData } = await supabase
-      .from("tickets")
-      .select("*")
-      .eq("qr_token", qrToken)
-      .maybeSingle();
+    const isSerial = /^PR\d{4}-\d{4,}$/i.test(lookupValue);
+    const ticketQuery = supabase.from("tickets").select("*");
+    const { data: ticketData } = isSerial
+      ? await ticketQuery.ilike("serial", lookupValue).maybeSingle()
+      : await ticketQuery.eq("qr_token", lookupValue).maybeSingle();
 
     if (!ticketData) {
       return NextResponse.json({

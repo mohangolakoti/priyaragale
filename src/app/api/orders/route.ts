@@ -90,10 +90,19 @@ export async function POST(req: Request) {
     }
 
     // 3. Persist our deterministic cashfree_order_id before calling Cashfree
-    await supabase
+    const { error: updateOrderIdErr } = await supabase
       .from("orders")
       .update({ cashfree_order_id: cashfreeOrderId })
       .eq("id", orderId);
+
+    if (updateOrderIdErr) {
+      console.error("Failed to store cashfree_order_id:", updateOrderIdErr);
+      await supabase.from("orders").delete().eq("id", orderId);
+      return NextResponse.json(
+        { error: "Unable to initialize order reference. Please try again." },
+        { status: 500 }
+      );
+    }
 
     // 4. Create Cashfree hosted checkout order
     try {

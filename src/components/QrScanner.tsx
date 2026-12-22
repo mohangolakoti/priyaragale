@@ -286,8 +286,8 @@ export function QrScanner() {
           type="text"
           value={manualToken}
           onChange={(e) => setManualToken(e.target.value)}
-          placeholder="Or paste QR token / ticket URL..."
-          aria-label="Manual QR token"
+          placeholder="Enter serial (PR2027-000001) or QR token..."
+          aria-label="Manual serial or QR token"
           className="flex-1 rounded-lg border border-outline-variant bg-white px-3 py-2 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
         />
         <button

@@ -1,1 +1,2 @@
-export { POST, runtime } from "@/app/api/cashfree/webhook/route";
+export const runtime = "nodejs";
+export { POST } from "@/app/api/cashfree/webhook/route";

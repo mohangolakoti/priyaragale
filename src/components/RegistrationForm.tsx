@@ -73,7 +73,6 @@ export function RegistrationForm() {
 
   async function onSubmit(payload: CreateOrderInput) {
     setServerError(null);
-    console.log("Registration payload:", payload);
 
     try {
       const response = await fetch("/api/orders", {

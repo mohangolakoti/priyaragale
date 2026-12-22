@@ -40,9 +40,14 @@ export async function GET(req: Request) {
     }
 
     const q = filters.search.toLowerCase();
+    // Default export contains paid tickets (valid | used); pending only if explicitly requested
     const tickets = ((data ?? []) as TicketRow[]).filter((t) => {
+      if (filters.status === "all") {
+        if (t.status === "pending") return false;
+      } else if (t.status !== filters.status) {
+        return false;
+      }
       if (filters.tier !== "all" && t.tier !== filters.tier) return false;
-      if (filters.status !== "all" && t.status !== filters.status) return false;
       if (q) {
         const hay = [t.serial ?? "", t.name, t.email, t.contact, t.song_request ?? ""]
           .join(" ")

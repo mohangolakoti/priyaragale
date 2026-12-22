@@ -9,13 +9,25 @@ import {
   Download,
   Search,
   RefreshCw,
+  Mail,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
 } from "lucide-react";
 import { EVENT_INFO, formatINR } from "@/lib/constants";
 import type { AdminStats, TicketRow } from "@/types/database";
 
+interface PaginationMeta {
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}
+
 interface DashboardResponse {
   stats: AdminStats;
   tickets: TicketRow[];
+  pagination: PaginationMeta;
 }
 
 function formatTime(iso: string | null): string {
@@ -35,6 +47,13 @@ export function AdminDashboard() {
   const [search, setSearch] = useState("");
   const [tier, setTier] = useState("all");
   const [status, setStatus] = useState("all");
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginationMeta>({
+    page: 1,
+    pageSize: 25,
+    total: 0,
+    totalPages: 1,
+  });
   const [stats, setStats] = useState<AdminStats>({
     totalTickets: 0,
     revenue: 0,
@@ -44,6 +63,8 @@ export function AdminDashboard() {
   const [tickets, setTickets] = useState<TicketRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [resendingOrderId, setResendingOrderId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const fetchTickets = useCallback(async () => {
     setLoading(true);
@@ -53,6 +74,8 @@ export function AdminDashboard() {
       if (search.trim()) qs.set("search", search.trim());
       if (tier !== "all") qs.set("tier", tier);
       if (status !== "all") qs.set("status", status);
+      qs.set("page", String(page));
+      qs.set("pageSize", "25");
 
       const res = await fetch(`/api/admin/tickets?${qs.toString()}`, {
         cache: "no-store",
@@ -63,12 +86,41 @@ export function AdminDashboard() {
       const data = (await res.json()) as DashboardResponse;
       setStats(data.stats);
       setTickets(data.tickets);
+      if (data.pagination) {
+        setPagination(data.pagination);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load data.");
     } finally {
       setLoading(false);
     }
-  }, [search, tier, status]);
+  }, [search, tier, status, page]);
+
+  async function handleResendEmail(orderId: string) {
+    setResendingOrderId(orderId);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch(
+        `/api/admin/orders/${encodeURIComponent(orderId)}/resend`,
+        { method: "POST" }
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        email?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Could not resend email.");
+        return;
+      }
+      setNotice(`Ticket email resent to ${data.email ?? "buyer"}.`);
+    } catch {
+      setError("Network error while resending email.");
+    } finally {
+      setResendingOrderId(null);
+    }
+  }
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -177,7 +229,10 @@ export function AdminDashboard() {
           <input
             type="search"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search by serial, name, email, phone, or song..."
             aria-label="Search attendees"
             className="w-full rounded-lg border border-outline-variant bg-white pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
@@ -187,7 +242,10 @@ export function AdminDashboard() {
         <div className="flex flex-wrap items-center gap-3">
           <select
             value={tier}
-            onChange={(e) => setTier(e.target.value)}
+            onChange={(e) => {
+              setTier(e.target.value);
+              setPage(1);
+            }}
             aria-label="Filter by Tier"
             className="rounded-lg border border-outline-variant bg-white px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
           >
@@ -199,17 +257,25 @@ export function AdminDashboard() {
 
           <select
             value={status}
-            onChange={(e) => setStatus(e.target.value)}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(1);
+            }}
             aria-label="Filter by Status"
             className="rounded-lg border border-outline-variant bg-white px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
           >
-            <option value="all">All Statuses</option>
+            <option value="all">All Paid Statuses</option>
             <option value="used">Checked In</option>
             <option value="valid">Valid (Not Used)</option>
-            <option value="pending">Pending Payment</option>
           </select>
         </div>
       </section>
+
+      {notice && (
+        <div role="status" className="rounded-lg border border-success/40 bg-success/10 text-success px-4 py-3 text-body-md">
+          {notice}
+        </div>
+      )}
 
       {error && (
         <div role="alert" className="rounded-lg border border-error/40 bg-error/10 text-error px-4 py-3 text-body-md">
@@ -223,7 +289,7 @@ export function AdminDashboard() {
           <table className="w-full text-left border-collapse">
             <thead className="bg-maroon text-cream border-b border-gold/50">
               <tr>
-                {["Serial", "Name", "Age", "Gender", "Contact", "Email", "Tier", "Song", "Status", "Check-in"].map(
+                {["Serial", "Name", "Age", "Gender", "Contact", "Email", "Tier", "Song", "Status", "Check-in", "Action"].map(
                   (col) => (
                     <th
                       key={col}
@@ -239,13 +305,13 @@ export function AdminDashboard() {
             <tbody className="divide-y divide-outline-variant">
               {loading && tickets.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
+                  <td colSpan={11} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
                     Loading registrations...
                   </td>
                 </tr>
               ) : tickets.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
+                  <td colSpan={11} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
                     No matching registrations found.
                   </td>
                 </tr>
@@ -307,11 +373,57 @@ export function AdminDashboard() {
                     <td className="px-3 py-2.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap">
                       {formatTime(t.checked_in_at)}
                     </td>
+                    <td className="px-3 py-2.5 whitespace-nowrap">
+                      {t.status !== "pending" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleResendEmail(t.order_id)}
+                          disabled={resendingOrderId === t.order_id}
+                          className="inline-flex items-center gap-1 rounded-full border border-maroon/30 px-3 py-1 font-label text-[11px] text-maroon hover:bg-maroon hover:text-cream transition-colors disabled:opacity-60"
+                        >
+                          {resendingOrderId === t.order_id ? (
+                            <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Mail className="w-3 h-3" aria-hidden="true" />
+                          )}
+                          Resend
+                        </button>
+                      ) : (
+                        <span className="text-on-surface-muted text-xs">—</span>
+                      )}
+                    </td>
                   </tr>
                 ))
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Pagination */}
+        <div className="flex items-center justify-between gap-4 border-t border-outline-variant px-4 py-3 bg-surface-container/40">
+          <span className="font-body text-body-md text-on-surface-muted tabular-nums">
+            {pagination.total} ticket{pagination.total === 1 ? "" : "s"} • Page {pagination.page} of {pagination.totalPages}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={pagination.page <= 1 || loading}
+              className="inline-flex items-center gap-1 rounded-full border border-gold/70 bg-white px-3 py-1.5 font-label text-xs text-on-surface hover:bg-gold/15 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
+              disabled={pagination.page >= pagination.totalPages || loading}
+              className="inline-flex items-center gap-1 rounded-full border border-gold/70 bg-white px-3 py-1.5 font-label text-xs text-on-surface hover:bg-gold/15 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </main>

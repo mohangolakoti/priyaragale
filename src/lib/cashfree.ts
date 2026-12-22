@@ -118,14 +118,15 @@ export function verifyCashfreeWebhookSignature(
     return false;
   }
 
-  // Reject stale webhook timestamps older than 10 minutes to limit replay risk
+  // Reject invalid or stale webhook timestamps older than 10 minutes to limit replay risk
   const tsNum = Number(timestamp);
-  if (Number.isFinite(tsNum) && tsNum > 0) {
-    const tsMs = tsNum > 1e12 ? tsNum : tsNum * 1000;
-    const skewMs = Math.abs(Date.now() - tsMs);
-    if (skewMs > 10 * 60 * 1000) {
-      return false;
-    }
+  if (!Number.isFinite(tsNum) || tsNum <= 0) {
+    return false;
+  }
+  const tsMs = tsNum > 1e12 ? tsNum : tsNum * 1000;
+  const skewMs = Math.abs(Date.now() - tsMs);
+  if (skewMs > 10 * 60 * 1000) {
+    return false;
   }
 
   const expected = crypto

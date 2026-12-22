@@ -64,7 +64,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
 
         setData(json);
 
-        // Poll while webhook hasn't finalized yet (up to ~60s)
+        // Poll while webhook hasn't finalized yet (up to ~2 minutes)
         const allPdfsReady =
           json.status === "paid" &&
           json.tickets.length > 0 &&
@@ -72,7 +72,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
 
         if (
           (json.status === "pending" || (json.status === "paid" && !allPdfsReady)) &&
-          polls < 20
+          polls < 40
         ) {
           timer = setTimeout(() => {
             setPolls((p) => p + 1);

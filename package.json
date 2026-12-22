@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "simulate:webhook": "npx tsx scripts/simulate-webhook.ts"
   },
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.7",

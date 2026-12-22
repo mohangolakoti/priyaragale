@@ -25,6 +25,14 @@ export async function GET(req: Request) {
       ? parsed.data
       : { search: "", tier: "all" as const, status: "all" as const };
 
+    const rawPage = Number(url.searchParams.get("page") ?? "1");
+    const rawPageSize = Number(url.searchParams.get("pageSize") ?? "25");
+    const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+    const pageSize =
+      Number.isFinite(rawPageSize) && rawPageSize >= 1 && rawPageSize <= 100
+        ? Math.floor(rawPageSize)
+        : 25;
+
     const supabase = getSupabaseAdmin();
 
     const { data, error } = await supabase
@@ -52,9 +60,14 @@ export async function GET(req: Request) {
     };
 
     const q = filters.search.toLowerCase();
+    // Default view shows paid tickets (valid | used); pending only if explicitly requested
     const filtered = allTickets.filter((t) => {
+      if (filters.status === "all") {
+        if (t.status === "pending") return false;
+      } else if (t.status !== filters.status) {
+        return false;
+      }
       if (filters.tier !== "all" && t.tier !== filters.tier) return false;
-      if (filters.status !== "all" && t.status !== filters.status) return false;
       if (q) {
         const hay = [
           t.serial ?? "",
@@ -70,9 +83,21 @@ export async function GET(req: Request) {
       return true;
     });
 
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const start = (safePage - 1) * pageSize;
+    const pagedTickets = filtered.slice(start, start + pageSize);
+
     return NextResponse.json({
       stats,
-      tickets: filtered,
+      tickets: pagedTickets,
+      pagination: {
+        page: safePage,
+        pageSize,
+        total,
+        totalPages,
+      },
     });
   } catch (err) {
     console.error("GET /api/admin/tickets error:", err);
