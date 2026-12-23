@@ -11,10 +11,12 @@
 - **Location:** `Kakinada` (override via `NEXT_PUBLIC_EVENT_VENUE`)
 - **Timing:** `Gates open 5:30 PM` (override via `NEXT_PUBLIC_EVENT_TIMING`)
 - **Ticket Serial Prefix:** `PR2027-` (`PR2027-000001`, 6-digit zero-padded sequence)
-- **Tiers (server-side source of truth in `src/lib/constants.ts`):**
-  - `Standard` — ₹299 (General acoustic seating & event entry)
-  - `Premium` — ₹349 (Preferred mid-hall seating & refreshments)
-  - `VIP` — ₹399 (Front-row seating, meet & greet + song priority)
+- **Tiers & Pricing (single source of truth in `src/lib/config.ts`, calculation in `src/lib/pricing.ts`):**
+  - `Standard` — ₹299 each (no pair deal)
+  - `Premium` — ₹399 each, pair price ₹699 for every 2 Premium tickets
+  - `VIP` — ₹499 each, pair price ₹899 for every 2 VIP tickets
+  - **Platform fee:** ₹25 flat per order (not per ticket), always added once as `Platform fee`
+  - **Pair rule:** within one order, group tickets by tier. For each tier with a `pairPrice`, `pairs = floor(count / 2)`, `tierTotal = pairs * pairPrice + (count % 2) * price`, `discount = count * price - tierTotal`. Pairs are never formed across different tiers. `total = sum(tierTotal) + platformFee`.
 - **Max Attendees Per Order:** `10`
 - **Featured Singer:** Thanmayee Pingali
 - **Organising Team:** Vishali Nalluri, Kartheek Kinthada, Narendra Adabala, Niharika Yemmireddy
@@ -36,8 +38,8 @@
 - On-surface: `#26181A`, Muted: `#544244`
 - Status: Success `#1F7A4C`, Warning `#B45309`, Error `#B91C1C`
 
-## Database Schema (`supabase/migrations/001_init.sql`)
-- `public.orders`: `id`, `buyer_name`, `buyer_email`, `buyer_phone`, `total_amount`, `status` (`pending` | `paid` | `failed`), `cashfree_order_id` (unique), `cashfree_payment_id`, `email_sent_at`, `created_at`
+## Database Schema (`supabase/migrations/001_init.sql`, `002_pricing.sql`)
+- `public.orders`: `id`, `buyer_name`, `buyer_email`, `buyer_phone`, `subtotal`, `discount`, `platform_fee`, `total_amount`, `status` (`pending` | `paid` | `failed`), `cashfree_order_id` (unique), `cashfree_payment_id`, `email_sent_at`, `created_at`
 - `public.tickets`: `id`, `order_id` (FK cascade), `serial` (unique, nullable until paid), `tier` (`Standard` | `Premium` | `VIP`), `price`, `name`, `age` (5–100), `gender`, `contact`, `email`, `song_request`, `qr_token` (unique), `pdf_path`, `status` (`pending` | `valid` | `used`), `checked_in_at`, `checked_in_by`, `created_at`
 - `public.admins`: `email` (PK)
 - Sequence & Functions: `public.ticket_serial_seq`, `public.next_serial()`, `public.finalize_paid_order(p_order_id, p_cashfree_payment_id)` (atomic RPC to mark order paid, assign serials, and move tickets to `valid`)

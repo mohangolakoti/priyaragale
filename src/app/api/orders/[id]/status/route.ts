@@ -77,6 +77,9 @@ export async function GET(
     return NextResponse.json({
       orderId: order.cashfree_order_id ?? order.id,
       status: order.status,
+      subtotal: order.subtotal,
+      discount: order.discount,
+      platformFee: order.platform_fee,
       totalAmount: order.total_amount,
       buyerName: order.buyer_name,
       emailSent: Boolean(order.email_sent_at),

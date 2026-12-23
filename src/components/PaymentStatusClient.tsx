@@ -29,6 +29,9 @@ interface StatusTicket {
 interface OrderStatusResponse {
   orderId: string;
   status: "pending" | "paid" | "failed";
+  subtotal: number;
+  discount: number;
+  platformFee: number;
   totalAmount: number;
   buyerName: string;
   emailSent: boolean;
@@ -196,6 +199,28 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
             ? "All PDF passes have been emailed to you."
             : "You can download your passes below."}
         </p>
+      </div>
+
+      {/* Payment Breakdown */}
+      <div className="w-full max-w-md rounded-lg border border-gold/70 bg-surface-container p-gutter-md flex flex-col gap-2 font-body text-body-md">
+        <div className="flex items-center justify-between text-on-surface">
+          <span>Subtotal</span>
+          <span className="tabular-nums">{formatINR(data.subtotal)}</span>
+        </div>
+        {data.discount > 0 && (
+          <div className="flex items-center justify-between text-success font-semibold">
+            <span>Pair discount</span>
+            <span className="tabular-nums">−{formatINR(data.discount)}</span>
+          </div>
+        )}
+        <div className="flex items-center justify-between text-on-surface-muted">
+          <span>Platform fee</span>
+          <span className="tabular-nums">{formatINR(data.platformFee)}</span>
+        </div>
+        <div className="flex items-center justify-between border-t border-outline-variant pt-2 font-bold text-on-surface">
+          <span>Total</span>
+          <span className="text-maroon tabular-nums">{formatINR(data.totalAmount)}</span>
+        </div>
       </div>
 
       <div className="w-full flex flex-col gap-gutter-xl">

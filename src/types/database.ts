@@ -7,6 +7,9 @@ export interface OrderRow {
   buyer_name: string;
   buyer_email: string;
   buyer_phone: string;
+  subtotal: number;
+  discount: number;
+  platform_fee: number;
   total_amount: number;
   status: OrderStatus;
   cashfree_order_id: string | null;
@@ -53,6 +56,7 @@ export interface TicketWithOrder extends TicketRow {
 export interface AdminStats {
   totalTickets: number;
   revenue: number;
+  platformFees: number;
   checkedIn: number;
   remaining: number;
 }

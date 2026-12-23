@@ -215,13 +215,13 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     color: MAROON,
   });
 
-  // Metadata lines
+  // Metadata lines (tier and serial only — no prices printed on the ticket)
   const details: Array<[string, string]> = [
     ["SERIAL", ticket.serial ?? "PENDING"],
+    ["TIER", ticket.tier],
     ["DATES", sanitizeWinAnsi(EVENT_INFO.dates)],
     ["LOCATION", sanitizeWinAnsi(EVENT_INFO.location)],
     ["TIMING", sanitizeWinAnsi(EVENT_INFO.timing)],
-    ["PRICE", `Rs. ${ticket.price}`],
   ];
 
   let curY = height - 114;

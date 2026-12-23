@@ -3,7 +3,7 @@ import { getAdminUser } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { serializeTicketsToCsv } from "@/lib/csv";
 import { adminTicketsQuerySchema } from "@/lib/validation";
-import type { TicketRow } from "@/types/database";
+import type { TicketWithOrder } from "@/types/database";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export async function GET(req: Request) {
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
       .from("tickets")
-      .select("*")
+      .select("*, orders(id, buyer_name, buyer_email, status, total_amount, created_at)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -41,7 +41,7 @@ export async function GET(req: Request) {
 
     const q = filters.search.toLowerCase();
     // Default export contains paid tickets (valid | used); pending only if explicitly requested
-    const tickets = ((data ?? []) as TicketRow[]).filter((t) => {
+    const tickets = ((data ?? []) as TicketWithOrder[]).filter((t) => {
       if (filters.status === "all") {
         if (t.status === "pending") return false;
       } else if (t.status !== filters.status) {

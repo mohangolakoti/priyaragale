@@ -65,14 +65,17 @@ export async function POST(req: Request) {
         return NextResponse.json({ received: true, alreadyPaid: true });
       }
 
+      const paidAmount = event.paymentAmount ?? event.orderAmount;
       if (
-        event.orderAmount !== null &&
-        Math.round(event.orderAmount) !== Math.round(order.total_amount)
+        paidAmount !== null &&
+        Math.round(paidAmount) !== Math.round(order.total_amount)
       ) {
         console.error("Webhook amount mismatch:", {
           orderId: order.id,
           expected: order.total_amount,
-          received: event.orderAmount,
+          received: paidAmount,
+          orderAmount: event.orderAmount,
+          paymentAmount: event.paymentAmount,
         });
         return NextResponse.json(
           { error: "Order amount mismatch" },

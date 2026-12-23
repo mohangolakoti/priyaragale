@@ -35,12 +35,19 @@ export async function GET(req: Request) {
 
     const supabase = getSupabaseAdmin();
 
-    const { data, error } = await supabase
-      .from("tickets")
-      .select("*")
-      .order("created_at", { ascending: false });
+    const [{ data, error }, { data: paidOrdersData, error: ordersError }] =
+      await Promise.all([
+        supabase
+          .from("tickets")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("orders")
+          .select("total_amount, platform_fee")
+          .eq("status", "paid"),
+      ]);
 
-    if (error) {
+    if (error || ordersError) {
       return NextResponse.json(
         { error: "Failed to load tickets." },
         { status: 500 }
@@ -51,10 +58,15 @@ export async function GET(req: Request) {
     const paidTickets = allTickets.filter(
       (t) => t.status === "valid" || t.status === "used"
     );
+    const paidOrders = (paidOrdersData ?? []) as Array<{
+      total_amount: number;
+      platform_fee: number;
+    }>;
 
     const stats: AdminStats = {
       totalTickets: paidTickets.length,
-      revenue: paidTickets.reduce((sum, t) => sum + t.price, 0),
+      revenue: paidOrders.reduce((sum, o) => sum + (o.total_amount ?? 0), 0),
+      platformFees: paidOrders.reduce((sum, o) => sum + (o.platform_fee ?? 0), 0),
       checkedIn: paidTickets.filter((t) => t.status === "used").length,
       remaining: paidTickets.filter((t) => t.status === "valid").length,
     };

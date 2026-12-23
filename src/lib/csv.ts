@@ -1,4 +1,4 @@
-import type { TicketRow } from "@/types/database";
+import type { TicketRow, TicketWithOrder } from "@/types/database";
 
 function escapeCsvCell(value: string | number | null | undefined): string {
   const str = value === null || value === undefined ? "" : String(value);
@@ -10,7 +10,7 @@ function escapeCsvCell(value: string | number | null | undefined): string {
   return neutralized;
 }
 
-export function serializeTicketsToCsv(tickets: TicketRow[]): string {
+export function serializeTicketsToCsv(tickets: Array<TicketRow | TicketWithOrder>): string {
   const headers = [
     "Serial",
     "Name",
@@ -25,11 +25,13 @@ export function serializeTicketsToCsv(tickets: TicketRow[]): string {
     "Checked In At",
     "Checked In By",
     "Order ID",
+    "Order total",
     "Created At",
   ];
 
-  const rows = tickets.map((t) =>
-    [
+  const rows = tickets.map((t) => {
+    const orderTotal = "orders" in t ? t.orders?.total_amount ?? "" : "";
+    return [
       t.serial ?? "Pending",
       t.name,
       t.age,
@@ -43,11 +45,12 @@ export function serializeTicketsToCsv(tickets: TicketRow[]): string {
       t.checked_in_at ?? "",
       t.checked_in_by ?? "",
       t.order_id,
+      orderTotal,
       t.created_at,
     ]
       .map(escapeCsvCell)
-      .join(",")
-  );
+      .join(",");
+  });
 
   return [headers.join(","), ...rows].join("\r\n");
 }

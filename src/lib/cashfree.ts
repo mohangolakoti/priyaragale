@@ -150,6 +150,7 @@ export interface ParsedCashfreeWebhook {
   cashfreePaymentId: string | null;
   paymentStatus: string | null;
   orderAmount: number | null;
+  paymentAmount: number | null;
 }
 
 export function parseCashfreeWebhookPayload(
@@ -173,6 +174,12 @@ export function parseCashfreeWebhookPayload(
       : order.order_amount
       ? Number(order.order_amount)
       : null;
+  const paymentAmount =
+    typeof payment.payment_amount === "number"
+      ? payment.payment_amount
+      : payment.payment_amount
+      ? Number(payment.payment_amount)
+      : null;
 
   return {
     eventType,
@@ -180,5 +187,6 @@ export function parseCashfreeWebhookPayload(
     cashfreePaymentId,
     paymentStatus,
     orderAmount,
+    paymentAmount,
   };
 }

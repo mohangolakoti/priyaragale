@@ -57,6 +57,7 @@ export function AdminDashboard() {
   const [stats, setStats] = useState<AdminStats>({
     totalTickets: 0,
     revenue: 0,
+    platformFees: 0,
     checkedIn: 0,
     remaining: 0,
   });
@@ -191,6 +192,9 @@ export function AdminDashboard() {
           </div>
           <span className="font-headline text-headline-lg text-maroon tabular-nums">
             {formatINR(stats.revenue)}
+          </span>
+          <span className="font-body text-xs text-on-surface-muted tabular-nums">
+            incl. {formatINR(stats.platformFees)} platform fees
           </span>
         </div>
 

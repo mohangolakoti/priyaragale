@@ -9,9 +9,10 @@ import {
   GENDER_OPTIONS,
   MAX_ATTENDEES_PER_ORDER,
   TIER_LIST,
-  TIER_PRICES,
   formatINR,
+  tiers,
 } from "@/lib/config";
+import { calculateOrder } from "@/lib/pricing";
 import { z } from "zod";
 import { createOrderSchema, type CreateOrderInput } from "@/lib/validation";
 import type { TicketTier } from "@/types/database";
@@ -57,10 +58,23 @@ export function RegistrationForm() {
   });
 
   const watchedAttendees = useWatch({ control, name: "attendees" }) ?? [];
-  const totalAmount = watchedAttendees.reduce(
-    (sum, a) => sum + (TIER_PRICES[(a?.tier as TicketTier) || "Standard"] ?? 299),
-    0
+  const selectedTiers = watchedAttendees.map(
+    (a) => (a?.tier as TicketTier) || "Standard"
   );
+  const pricing = calculateOrder(selectedTiers);
+  const totalAmount = pricing.total;
+
+  // Gentle nudge when customer has an odd count of a tier with a pair deal
+  const pairNudges = pricing.lines
+    .filter((line) => line.count % 2 === 1)
+    .map((line) => {
+      const cfg = tiers[line.tier.toLowerCase() as keyof typeof tiers];
+      if (cfg.pairPrice === undefined) return null;
+      const savings = cfg.price * 2 - cfg.pairPrice;
+      if (savings <= 0) return null;
+      return { tier: line.tier, savings };
+    })
+    .filter((item): item is { tier: TicketTier; savings: number } => item !== null);
 
   function addAttendee() {
     if (fields.length >= MAX_ATTENDEES_PER_ORDER) return;
@@ -326,6 +340,11 @@ export function RegistrationForm() {
                         <span className="font-headline text-title-lg text-maroon tabular-nums">
                           {formatINR(tier.price)}
                         </span>
+                        {tier.pairPrice !== undefined && (
+                          <span className="font-body text-[11px] font-semibold text-success leading-snug">
+                            Any 2 for {formatINR(tier.pairPrice)}
+                          </span>
+                        )}
                         <span className="font-body text-xs text-on-surface-muted leading-snug">
                           {tier.perk}
                         </span>
@@ -380,31 +399,58 @@ export function RegistrationForm() {
         </h2>
 
         <ul className="flex flex-col gap-gutter-sm">
-          {fields.map((field, idx) => {
-            const current = watchedAttendees[idx];
-            const tier = (current?.tier ?? "Standard") as TicketTier;
-            const displayName = current?.name?.trim() || `Attendee ${idx + 1}`;
-            return (
-              <li
-                key={field.id}
-                className="flex items-center justify-between font-body text-body-md text-on-surface"
-              >
-                <span>
-                  {displayName} — {tier}
-                </span>
-                <span className="font-semibold tabular-nums">
-                  {formatINR(TIER_PRICES[tier] ?? 299)}
-                </span>
-              </li>
-            );
-          })}
+          {pricing.lines.map((line) => (
+            <li
+              key={line.tier}
+              className="flex items-center justify-between font-body text-body-md text-on-surface"
+            >
+              <span>
+                {line.tier} × {line.count}
+              </span>
+              <span className="font-semibold tabular-nums">
+                {formatINR(line.amount)}
+              </span>
+            </li>
+          ))}
         </ul>
 
+        {pairNudges.length > 0 && (
+          <div className="rounded border border-success/30 bg-success/10 px-gutter-md py-2 flex flex-col gap-1">
+            {pairNudges.map((nudge) => (
+              <p
+                key={nudge.tier}
+                className="font-body text-xs font-semibold text-success"
+              >
+                Add 1 more {nudge.tier} ticket and save {formatINR(nudge.savings)}
+              </p>
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-col gap-2 border-t border-outline-variant pt-gutter-md font-body text-body-md">
+          <div className="flex items-center justify-between text-on-surface">
+            <span>Subtotal</span>
+            <span className="tabular-nums">{formatINR(pricing.subtotal)}</span>
+          </div>
+
+          {pricing.discount > 0 && (
+            <div className="flex items-center justify-between text-success font-semibold">
+              <span>Pair discount</span>
+              <span className="tabular-nums">−{formatINR(pricing.discount)}</span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between text-on-surface-muted">
+            <span>Platform fee</span>
+            <span className="tabular-nums">{formatINR(pricing.platformFee)}</span>
+          </div>
+        </div>
+
         <div className="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
-          <span className="font-headline text-title-lg text-on-surface">
+          <span className="font-headline text-title-lg font-bold text-on-surface">
             Total
           </span>
-          <span className="font-headline text-headline-md text-maroon tabular-nums">
+          <span className="font-headline text-headline-md font-bold text-maroon tabular-nums">
             {formatINR(totalAmount)}
           </span>
         </div>
@@ -424,9 +470,7 @@ export function RegistrationForm() {
           {isSubmitting && (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
           )}
-          {isSubmitting
-            ? "Processing..."
-            : `Proceed to Pay ${formatINR(totalAmount)}`}
+          {isSubmitting ? "Processing..." : `Pay ${formatINR(totalAmount)}`}
         </button>
 
         <p className="font-body text-xs text-on-surface-muted text-center">

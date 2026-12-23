@@ -1,5 +1,3 @@
-import type { TicketTier } from "@/types/database";
-
 export const EVENT_INFO = {
   titleTelugu: "ప్రియ రాగాలే",
   name: "Priya Raagale",
@@ -21,40 +19,6 @@ export const SOCIAL_LINKS = {
   youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/",
   spotify: process.env.NEXT_PUBLIC_SPOTIFY_URL || "https://open.spotify.com/",
 } as const;
-
-export interface TierConfig {
-  id: TicketTier;
-  label: string;
-  price: number; // INR — single source of truth on the server
-  perk: string;
-}
-
-export const TIER_LIST: TierConfig[] = [
-  {
-    id: "Standard",
-    label: "Standard",
-    price: 299,
-    perk: "General acoustic seating & event entry",
-  },
-  {
-    id: "Premium",
-    label: "Premium",
-    price: 349,
-    perk: "Preferred mid-hall seating & refreshments",
-  },
-  {
-    id: "VIP",
-    label: "VIP",
-    price: 399,
-    perk: "Front-row seating, meet & greet + song priority",
-  },
-];
-
-export const TIER_PRICES: Record<TicketTier, number> = {
-  Standard: 299,
-  Premium: 349,
-  VIP: 399,
-};
 
 export const GENDER_OPTIONS = [
   "Female",
@@ -117,10 +81,6 @@ export const TEAM_MEMBERS = [
 ] as const;
 
 export const MAX_ATTENDEES_PER_ORDER = 10;
-
-export function getTierPrice(tier: TicketTier): number {
-  return TIER_PRICES[tier];
-}
 
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat("en-IN", {

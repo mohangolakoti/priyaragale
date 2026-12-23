@@ -72,8 +72,29 @@ export async function sendOrderTicketsEmail(
         <div style="background:#F8F0E1;border:1px solid #E9E2D3;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:14px;color:#26181A;">
           <strong>Dates:</strong> ${EVENT_INFO.dates}<br/>
           <strong>Location:</strong> ${escapeHtml(EVENT_INFO.location)}<br/>
-          <strong>Timing:</strong> ${escapeHtml(EVENT_INFO.timing)}<br/>
-          <strong>Total Paid:</strong> ${formatINR(order.total_amount)}
+          <strong>Timing:</strong> ${escapeHtml(EVENT_INFO.timing)}
+          <table style="width:100%;border-collapse:collapse;margin-top:12px;padding-top:10px;border-top:1px solid #E9E2D3;font-size:13px;">
+            <tr>
+              <td style="padding:3px 0;color:#26181A;">Subtotal</td>
+              <td style="padding:3px 0;text-align:right;color:#26181A;">${formatINR(order.subtotal)}</td>
+            </tr>
+            ${
+              order.discount > 0
+                ? `<tr>
+              <td style="padding:3px 0;color:#1F7A4C;font-weight:bold;">Pair discount</td>
+              <td style="padding:3px 0;text-align:right;color:#1F7A4C;font-weight:bold;">-${formatINR(order.discount)}</td>
+            </tr>`
+                : ""
+            }
+            <tr>
+              <td style="padding:3px 0;color:#544244;">Platform fee</td>
+              <td style="padding:3px 0;text-align:right;color:#544244;">${formatINR(order.platform_fee)}</td>
+            </tr>
+            <tr>
+              <td style="padding:6px 0 0;border-top:1px solid #E9E2D3;font-weight:bold;color:#26181A;">Total</td>
+              <td style="padding:6px 0 0;border-top:1px solid #E9E2D3;text-align:right;font-weight:bold;color:#5A0F24;">${formatINR(order.total_amount)}</td>
+            </tr>
+          </table>
         </div>
 
         <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">

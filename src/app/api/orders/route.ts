@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createOrderSchema } from "@/lib/validation";
 import { getTierPrice } from "@/lib/config";
+import { calculateOrder } from "@/lib/pricing";
 import { generateQrToken } from "@/lib/qr";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { createCashfreeOrder } from "@/lib/cashfree";
@@ -32,7 +33,8 @@ export async function POST(req: Request) {
       qr_token: generateQrToken(),
     }));
 
-    const totalAmount = ticketsToCompute.reduce((sum, t) => sum + t.price, 0);
+    const pricing = calculateOrder(attendees.map((a) => a.tier));
+    const totalAmount = pricing.total;
 
     const supabase = getSupabaseAdmin();
 
@@ -43,6 +45,9 @@ export async function POST(req: Request) {
         buyer_name: buyer.name,
         buyer_email: buyer.email,
         buyer_phone: buyer.contact,
+        subtotal: pricing.subtotal,
+        discount: pricing.discount,
+        platform_fee: pricing.platformFee,
         total_amount: totalAmount,
         status: "pending",
       })
