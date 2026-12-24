@@ -289,7 +289,7 @@ export interface ParsedCashfreeWebhook {
 export function parseCashfreeWebhookPayload(
   body: Record<string, unknown>
 ): ParsedCashfreeWebhook {
-  const eventType = String(body.type ?? "");
+  const eventType = String(body.type ?? "").toUpperCase();
   const data = (body.data ?? {}) as Record<string, unknown>;
   const order = (data.order ?? {}) as Record<string, unknown>;
   const payment = (data.payment ?? {}) as Record<string, unknown>;

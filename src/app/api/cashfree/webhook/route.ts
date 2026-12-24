@@ -57,7 +57,8 @@ export async function POST(req: Request) {
     const isFailureEvent =
       event.eventType === "PAYMENT_FAILED_WEBHOOK" ||
       event.eventType === "PAYMENT_USER_DROPPED_WEBHOOK" ||
-      event.paymentStatus === "FAILED";
+      event.paymentStatus === "FAILED" ||
+      event.paymentStatus === "USER_DROPPED";
 
     if (isSuccessEvent) {
       const paidAmount = event.paymentAmount ?? event.orderAmount;
@@ -87,7 +88,7 @@ export async function POST(req: Request) {
     }
 
     if (isFailureEvent && order.status === "pending") {
-      await supabase
+      const { error: updateErr } = await supabase
         .from("orders")
         .update({
           status: "failed",
@@ -96,6 +97,10 @@ export async function POST(req: Request) {
         })
         .eq("id", order.id)
         .eq("status", "pending");
+
+      if (updateErr) {
+        throw new Error(`Failed to mark order as failed: ${updateErr.message}`);
+      }
 
       return NextResponse.json({ received: true, status: "failed" });
     }
