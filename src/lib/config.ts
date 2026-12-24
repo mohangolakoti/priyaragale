@@ -16,7 +16,7 @@ export const tiers: Record<TierKey, TierPricing> = {
   vip: { price: 499, pairPrice: 899 },
 };
 
-export const PLATFORM_FEE = 25;
+export const PLATFORM_FEE = 9;
 
 export interface TierConfig {
   id: TicketTier;

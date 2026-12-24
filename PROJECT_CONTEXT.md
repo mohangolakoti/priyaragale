@@ -15,7 +15,7 @@
   - `Standard` — ₹299 each (no pair deal)
   - `Premium` — ₹399 each, pair price ₹699 for every 2 Premium tickets
   - `VIP` — ₹499 each, pair price ₹899 for every 2 VIP tickets
-  - **Platform fee:** ₹25 flat per order (not per ticket), always added once as `Platform fee`
+  - **Platform fee:** ₹9 flat per order (not per ticket), always added once as `Platform fee`
   - **Pair rule:** within one order, group tickets by tier. For each tier with a `pairPrice`, `pairs = floor(count / 2)`, `tierTotal = pairs * pairPrice + (count % 2) * price`, `discount = count * price - tierTotal`. Pairs are never formed across different tiers. `total = sum(tierTotal) + platformFee`.
 - **Max Attendees Per Order:** `10`
 - **Featured Singer:** Thanmayee Pingali
