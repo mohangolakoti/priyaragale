@@ -8,11 +8,11 @@ export function SectionTitle({ children, className = "" }: SectionTitleProps) {
     <div
       className={`flex items-center justify-center gap-gutter-lg mb-gutter-xl ${className}`}
     >
-      <span aria-hidden="true" className="h-px w-12 sm:w-28 bg-gold/70" />
-      <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface text-center">
+      <span aria-hidden="true" className="h-px w-12 sm:w-28 bg-amber/70" />
+      <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-wine text-center">
         {children}
       </h2>
-      <span aria-hidden="true" className="h-px w-12 sm:w-28 bg-gold/70" />
+      <span aria-hidden="true" className="h-px w-12 sm:w-28 bg-amber/70" />
     </div>
   );
 }

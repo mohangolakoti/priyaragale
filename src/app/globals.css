@@ -2,18 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-midnight: #0d0407;
+  --color-midnight-rgb: 13 4 7;
+  --color-wine: #4a0914;
+  --color-wine-rgb: 74 9 20;
+  --color-rose: #8e182a;
+  --color-rose-rgb: 142 24 42;
+  --color-terracotta: #c95e46;
+  --color-terracotta-rgb: 201 94 70;
+  --color-amber: #e09e3c;
+  --color-amber-rgb: 224 158 60;
+  --color-amber-soft: rgba(224, 158, 60, 0.15);
+  --color-ivory: #fcead1;
+  --color-ivory-rgb: 252 234 209;
+  --color-ivory-50: #fff7eb;
+  --color-ivory-50-rgb: 255 247 235;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #fbf3e4;
-    color: #26181a;
+    background-color: var(--color-ivory);
+    color: rgb(var(--color-midnight-rgb) / 0.85);
   }
 
   *:focus-visible {
-    outline: 2px solid #d4a64a;
+    outline: 2px solid var(--color-amber);
     outline-offset: 2px;
   }
 }
@@ -26,8 +44,8 @@
   filter: blur(2px);
   background: radial-gradient(
     circle,
-    rgba(255, 222, 165, 0.42) 0%,
-    rgba(212, 166, 74, 0.14) 55%,
+    rgb(var(--color-ivory-rgb) / 0.36) 0%,
+    rgb(var(--color-amber-rgb) / 0.16) 55%,
     transparent 75%
   );
 }

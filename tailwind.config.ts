@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import colors from "tailwindcss/colors";
 
 const config: Config = {
   content: [
@@ -9,41 +10,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Required design tokens
-        maroon: {
-          DEFAULT: "#5A0F24",
-          dark: "#3B0A18",
+        // Brand palette tokens (CSS variables defined in src/app/globals.css)
+        midnight: "rgb(var(--color-midnight-rgb) / <alpha-value>)",
+        wine: "rgb(var(--color-wine-rgb) / <alpha-value>)",
+        rose: "rgb(var(--color-rose-rgb) / <alpha-value>)",
+        terracotta: "rgb(var(--color-terracotta-rgb) / <alpha-value>)",
+        amber: {
+          ...colors.amber,
+          DEFAULT: "rgb(var(--color-amber-rgb) / <alpha-value>)",
+          soft: "var(--color-amber-soft)",
         },
-        gold: {
-          DEFAULT: "#D4A64A",
-          light: "#F0BF60",
-          pale: "#FFDEA5",
+        ivory: {
+          DEFAULT: "rgb(var(--color-ivory-rgb) / <alpha-value>)",
+          50: "rgb(var(--color-ivory-50-rgb) / <alpha-value>)",
         },
-        cream: "#FBF3E4",
-        // Stitch design system aliases
-        "deep-maroon": "#5A0F24",
-        "midnight-maroon": "#3B0A18",
-        "metallic-gold": "#D4A64A",
-        "light-gold": "#F0BF60",
-        "pale-gold": "#FFDEA5",
-        "warm-cream": "#FBF3E4",
-        primary: "#5A0F24",
-        "on-primary": "#FBF3E4",
-        secondary: "#D4A64A",
-        "on-secondary": "#271900",
-        surface: "#FBF3E4",
-        "surface-container": "#F8F0E1",
-        "on-surface": "#26181A",
-        "on-surface-muted": "#544244",
-        outline: "#D4A64A",
-        "outline-variant": "#E9E2D3",
-        "surface-white": "#FFFFFF",
-        success: "#1F7A4C",
-        "on-success": "#FFFFFF",
-        warning: "#B45309",
-        "on-warning": "#FFFFFF",
-        error: "#B91C1C",
-        "on-error": "#FFFFFF",
+      },
+      backgroundImage: {
+        "hero-gradient":
+          "linear-gradient(135deg, var(--color-midnight), var(--color-wine) 55%, var(--color-rose))",
+        "footer-gradient":
+          "linear-gradient(180deg, var(--color-wine), var(--color-midnight))",
+        "page-gradient":
+          "linear-gradient(180deg, var(--color-wine), var(--color-midnight))",
       },
       borderRadius: {
         sm: "4px",

@@ -72,10 +72,15 @@ export async function fulfillPaidOrder(
       if (uploadErr) {
         console.error(`Failed to upload PDF for ticket ${ticket.id}:`, uploadErr);
       } else {
-        await supabase
+        const { error: updatePdfErr } = await supabase
           .from("tickets")
           .update({ pdf_path: filePath })
           .eq("id", ticket.id);
+        if (updatePdfErr) {
+          throw new Error(
+            `Failed to save PDF path for ticket ${ticket.id}: ${updatePdfErr.message}`
+          );
+        }
       }
     } else if (needEmail) {
       // Download existing PDF if retrying email delivery
@@ -95,16 +100,17 @@ export async function fulfillPaidOrder(
   }
 
   if (needEmail && attachments.length === tickets.length && attachments.length > 0) {
-    try {
-      const emailRes = await sendOrderTicketsEmail(order, attachments);
-      if (emailRes.sent) {
-        await supabase
-          .from("orders")
-          .update({ email_sent_at: new Date().toISOString() })
-          .eq("id", order.id);
+    const emailRes = await sendOrderTicketsEmail(order, attachments);
+    if (emailRes.sent) {
+      const { error: emailUpdateErr } = await supabase
+        .from("orders")
+        .update({ email_sent_at: new Date().toISOString() })
+        .eq("id", order.id);
+      if (emailUpdateErr) {
+        throw new Error(
+          `Ticket email sent but delivery status could not be saved for order ${order.id}: ${emailUpdateErr.message}`
+        );
       }
-    } catch (err) {
-      console.error(`Failed to send ticket email for order ${order.id}:`, err);
     }
   }
 

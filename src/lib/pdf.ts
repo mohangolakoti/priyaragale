@@ -6,13 +6,12 @@ import { EVENT_INFO } from "@/lib/constants";
 import { generateQrPngBuffer, getTicketQrUrl } from "@/lib/tickets";
 import type { TicketRow } from "@/types/database";
 
-const MAROON = rgb(90 / 255, 15 / 255, 36 / 255); // #5A0F24
-const MAROON_DARK = rgb(59 / 255, 10 / 255, 24 / 255); // #3B0A18
-const GOLD = rgb(212 / 255, 166 / 255, 74 / 255); // #D4A64A
-const GOLD_LIGHT = rgb(240 / 255, 191 / 255, 96 / 255); // #F0BF60
-const CREAM = rgb(251 / 255, 243 / 255, 228 / 255); // #FBF3E4
-const INK = rgb(38 / 255, 24 / 255, 26 / 255); // #26181A
-const MUTED = rgb(84 / 255, 66 / 255, 68 / 255); // #544244
+const MIDNIGHT = rgb(13 / 255, 4 / 255, 7 / 255); // #0D0407
+const WINE = rgb(74 / 255, 9 / 255, 20 / 255); // #4A0914
+const ROSE = rgb(142 / 255, 24 / 255, 42 / 255); // #8E182A
+const AMBER = rgb(224 / 255, 158 / 255, 60 / 255); // #E09E3C
+const IVORY = rgb(252 / 255, 234 / 255, 209 / 255); // #FCEAD1
+const IVORY_50 = rgb(255 / 255, 247 / 255, 235 / 255); // #FFF7EB
 
 function loadOptionalFont(relativePath: string): Uint8Array | null {
   try {
@@ -60,41 +59,41 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
   const teluguBytes = loadOptionalFont("NotoSerifTelugu-Bold.ttf");
   const teluguFont = teluguBytes ? await pdfDoc.embedFont(teluguBytes) : null;
 
-  // Base cream background
+  // Base ivory background
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: CREAM,
+    color: IVORY,
   });
 
-  // Left maroon stub panel
+  // Left midnight/wine stub panel
   const stubWidth = 195;
   page.drawRectangle({
     x: 0,
     y: 0,
     width: stubWidth,
     height,
-    color: MAROON_DARK,
+    color: MIDNIGHT,
   });
 
-  // Inner maroon accent gradient band
+  // Inner wine accent band
   page.drawRectangle({
     x: 0,
     y: height - 90,
     width: stubWidth,
     height: 90,
-    color: MAROON,
+    color: WINE,
   });
 
-  // Gold outer border
+  // Amber outer border
   page.drawRectangle({
     x: 10,
     y: 10,
     width: width - 20,
     height: height - 20,
-    borderColor: GOLD,
+    borderColor: AMBER,
     borderWidth: 1.5,
   });
 
@@ -104,7 +103,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
       start: { x: stubWidth, y },
       end: { x: stubWidth, y: y + 5 },
       thickness: 1.2,
-      color: GOLD,
+      color: AMBER,
     });
   }
 
@@ -115,7 +114,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
       y: height - 95,
       size: 24,
       font: teluguFont,
-      color: GOLD_LIGHT,
+      color: AMBER,
     });
   } else {
     page.drawText("PRIYA", {
@@ -123,14 +122,14 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
       y: height - 78,
       size: 26,
       font: serifBold,
-      color: GOLD_LIGHT,
+      color: AMBER,
     });
     page.drawText("RAAGALE", {
       x: 24,
       y: height - 106,
       size: 22,
       font: serifBold,
-      color: GOLD_LIGHT,
+      color: AMBER,
     });
   }
 
@@ -139,14 +138,14 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: height - 134,
     size: 14,
     font: serifItalic,
-    color: CREAM,
+    color: IVORY,
   });
 
   page.drawLine({
     start: { x: 24, y: height - 150 },
     end: { x: stubWidth - 24, y: height - 150 },
     thickness: 0.75,
-    color: GOLD,
+    color: AMBER,
   });
 
   page.drawText("SING | CONNECT | FEEL", {
@@ -154,7 +153,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: height - 170,
     size: 8.5,
     font: sansBold,
-    color: GOLD_LIGHT,
+    color: AMBER,
   });
 
   page.drawText("Together. Through Music.", {
@@ -162,30 +161,53 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: 34,
     size: 9.5,
     font: serifItalic,
-    color: CREAM,
+    color: IVORY,
   });
 
   // Right pass content
   const rightX = stubWidth + 24;
+
+  // Subtle amber music-note watermark on ivory body
+  page.drawCircle({
+    x: rightX + 210,
+    y: 90,
+    size: 6,
+    color: AMBER,
+    opacity: 0.16,
+  });
+  page.drawLine({
+    start: { x: rightX + 215, y: 90 },
+    end: { x: rightX + 215, y: 126 },
+    thickness: 2,
+    color: AMBER,
+    opacity: 0.16,
+  });
+  page.drawLine({
+    start: { x: rightX + 215, y: 126 },
+    end: { x: rightX + 228, y: 120 },
+    thickness: 2,
+    color: AMBER,
+    opacity: 0.16,
+  });
 
   page.drawText("YOUR EVENT PASS", {
     x: rightX,
     y: height - 42,
     size: 9,
     font: sansBold,
-    color: MUTED,
+    color: ROSE,
   });
 
   // Tier pill badge
   const tierLabel = ticket.tier.toUpperCase();
   const badgeColor =
     ticket.tier === "VIP"
-      ? MAROON
+      ? WINE
       : ticket.tier === "Premium"
-      ? GOLD
-      : CREAM;
+      ? AMBER
+      : IVORY_50;
   const badgeTextColor =
-    ticket.tier === "VIP" ? CREAM : INK;
+    ticket.tier === "VIP" ? IVORY : MIDNIGHT;
 
   const badgeWidth = 78;
   page.drawRectangle({
@@ -194,7 +216,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     width: badgeWidth,
     height: 20,
     color: badgeColor,
-    borderColor: GOLD,
+    borderColor: AMBER,
     borderWidth: 1,
   });
   page.drawText(tierLabel, {
@@ -212,7 +234,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: height - 78,
     size: 22,
     font: serifBold,
-    color: MAROON,
+    color: WINE,
   });
 
   // Metadata lines (tier and serial only — no prices printed on the ticket)
@@ -231,14 +253,14 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
       y: curY,
       size: 7.5,
       font: sansBold,
-      color: MUTED,
+      color: ROSE,
     });
     page.drawText(value.slice(0, 32), {
       x: rightX + 66,
       y: curY,
       size: 10,
       font: label === "SERIAL" ? sansBold : sans,
-      color: label === "SERIAL" ? MAROON : INK,
+      color: label === "SERIAL" ? WINE : MIDNIGHT,
     });
     curY -= 20;
   }
@@ -251,14 +273,14 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
         y: curY,
         size: 7.5,
         font: sansBold,
-        color: MUTED,
+        color: ROSE,
       });
       page.drawText(safeSong, {
         x: rightX + 66,
         y: curY,
         size: 9.5,
         font: serifItalic,
-        color: INK,
+        color: MIDNIGHT,
       });
     }
   }
@@ -276,7 +298,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     width: qrSize + 12,
     height: qrSize + 12,
     color: rgb(1, 1, 1),
-    borderColor: GOLD,
+    borderColor: AMBER,
     borderWidth: 1,
   });
 
@@ -292,7 +314,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: qrY - 22,
     size: 8,
     font: sans,
-    color: MUTED,
+    color: ROSE,
   });
 
   // Footer note
@@ -300,7 +322,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     start: { x: rightX, y: 42 },
     end: { x: width - 30, y: 42 },
     thickness: 0.5,
-    color: GOLD,
+    color: AMBER,
   });
 
   page.drawText("Valid for single entry check-in | Non-transferable", {
@@ -308,7 +330,7 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     y: 26,
     size: 7.5,
     font: sans,
-    color: MUTED,
+    color: ROSE,
   });
 
   const pdfBytes = await pdfDoc.save();

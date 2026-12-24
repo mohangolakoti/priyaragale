@@ -58,7 +58,7 @@ export function AdminLoginForm() {
       <div className="flex flex-col gap-1">
         <label
           htmlFor="admin-email"
-          className="font-body text-body-md font-semibold text-on-surface"
+          className="font-body text-body-md font-semibold text-midnight/85"
         >
           Admin Email
         </label>
@@ -70,14 +70,14 @@ export function AdminLoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="admin@priyaraagale.in"
-          className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+          className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
         />
       </div>
 
       <div className="flex flex-col gap-1">
         <label
           htmlFor="admin-password"
-          className="font-body text-body-md font-semibold text-on-surface"
+          className="font-body text-body-md font-semibold text-midnight/85"
         >
           Password
         </label>
@@ -89,14 +89,14 @@ export function AdminLoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
-          className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+          className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
         />
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-error/40 bg-error/10 text-error px-gutter-md py-2.5 text-body-md"
+          className="rounded-lg border border-red-200 bg-red-50 text-rose px-gutter-md py-2.5 text-body-md"
         >
           {error}
         </div>
@@ -105,7 +105,7 @@ export function AdminLoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-maroon text-cream border border-maroon px-gutter-xl py-3 font-label text-label-lg hover:bg-maroon-dark transition-colors shadow-md disabled:opacity-70"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-rose text-ivory border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-wine transition-colors shadow-md disabled:opacity-70"
       >
         {loading ? (
           <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

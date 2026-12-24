@@ -4,13 +4,13 @@ import { SectionTitle } from "@/components/SectionTitle";
 
 export function TeamSection() {
   return (
-    <section id="team" className="bg-cream pb-section">
+    <section id="team" className="bg-ivory pb-section">
       <div className="max-w-5xl mx-auto px-5 sm:px-gutter-lg">
         <SectionTitle>{HOME_COPY.teamSectionTitle}</SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl mb-gutter-xl">
           <div className="md:col-span-7">
-            <div className="relative w-full h-64 sm:h-72 rounded-lg overflow-hidden border border-gold bg-maroon-dark shadow-sm">
+            <div className="relative w-full h-64 sm:h-72 rounded-lg overflow-hidden border border-amber bg-midnight shadow-sm">
               <Image
                 src={TEAM_INFO.groupPhoto}
                 alt={TEAM_INFO.groupPhotoAlt}
@@ -22,12 +22,12 @@ export function TeamSection() {
           </div>
 
           <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
-            <h3 className="font-headline text-headline-md text-on-surface">
+            <h3 className="font-headline text-headline-md text-wine">
               {TEAM_INFO.headingLine1}
               <br />
               {TEAM_INFO.headingLine2}
             </h3>
-            <p className="font-body italic text-body-lg text-on-surface-muted text-pretty">
+            <p className="font-body italic text-body-lg text-wine/70 text-pretty">
               {TEAM_INFO.tagline}
             </p>
           </div>
@@ -39,16 +39,16 @@ export function TeamSection() {
               key={member.name}
               className="flex flex-col items-center text-center gap-gutter-sm"
             >
-              <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-gold bg-maroon shadow-sm">
+              <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-amber bg-wine shadow-sm">
                 <Image
                   src={member.photo}
                   alt={member.name}
                   fill
                   sizes="96px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
-              <span className="font-body text-body-md font-bold text-on-surface">
+              <span className="font-body text-body-md font-bold text-midnight/85">
                 {member.name}
               </span>
             </div>

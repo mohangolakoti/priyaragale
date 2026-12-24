@@ -48,16 +48,16 @@ export default async function TicketPassPage({
   const qrDataUrl = isPaid ? await generateQrDataUrl(getTicketQrUrl(ticket.qr_token)) : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="min-h-screen flex flex-col bg-page-gradient">
       <Header />
 
       <main className="flex-1 py-section px-5 sm:px-gutter-lg flex flex-col items-center justify-center gap-gutter-xl">
         <div className="w-full max-w-4xl flex flex-col items-center gap-gutter-xl">
-          <article className="w-full relative overflow-hidden rounded-xl border-2 border-dashed border-gold bg-surface-container/70 p-6 sm:p-gutter-xl shadow-lg">
+          <article className="w-full relative overflow-hidden rounded-xl border-2 border-dashed border-amber bg-ivory p-6 sm:p-gutter-xl shadow-lg">
             {/* Subtle music-staff watermark */}
             <svg
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 w-full h-full text-gold opacity-20"
+              className="pointer-events-none absolute inset-0 w-full h-full text-amber opacity-25"
               viewBox="0 0 800 360"
               preserveAspectRatio="none"
             >
@@ -80,14 +80,14 @@ export default async function TicketPassPage({
 
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
               {/* Left Brand Stub */}
-              <div className="md:col-span-5 flex flex-col items-center text-center gap-1 md:border-r md:border-dashed md:border-gold/60 md:pr-gutter-xl py-gutter-md">
-                <span className="font-telugu text-display-lg-mobile sm:text-display-lg text-maroon">
+              <div className="md:col-span-5 flex flex-col items-center text-center gap-1 md:border-r md:border-dashed md:border-amber/60 md:pr-gutter-xl py-gutter-md">
+                <span className="font-telugu text-display-lg-mobile sm:text-display-lg text-wine">
                   {EVENT_INFO.titleTelugu}
                 </span>
-                <span className="font-label text-label-sm text-on-surface uppercase tracking-widest">
+                <span className="font-label text-label-sm text-rose uppercase tracking-widest">
                   PRIYA RAAGALE
                 </span>
-                <span className="font-script text-script-lg-mobile sm:text-script-lg text-on-surface-muted pt-1">
+                <span className="font-script text-script-lg-mobile sm:text-script-lg text-wine/70 pt-1">
                   {EVENT_INFO.subtitle}
                 </span>
               </div>
@@ -96,45 +96,45 @@ export default async function TicketPassPage({
               <div className="md:col-span-7 flex flex-col sm:flex-row items-center justify-between gap-gutter-xl">
                 <div className="flex flex-col gap-gutter-sm text-center sm:text-left">
                   <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                    <h1 className="font-headline text-headline-md text-on-surface">
+                    <h1 className="font-headline text-headline-md text-wine">
                       Your Event Pass
                     </h1>
                     <span
                       className={`font-label text-[11px] tracking-[2px] uppercase rounded-full px-3 py-0.5 ${
                         ticket.tier === "VIP"
-                          ? "bg-maroon text-cream"
+                          ? "bg-wine text-ivory"
                           : ticket.tier === "Premium"
-                          ? "bg-gold/25 border border-gold text-on-secondary"
-                          : "bg-cream border border-gold text-on-surface"
+                          ? "bg-terracotta/15 border border-terracotta/50 text-wine"
+                          : "bg-ivory-50 border border-amber text-wine"
                       }`}
                     >
                       {ticket.tier}
                     </span>
                   </div>
 
-                  <p className="font-headline text-headline-lg-mobile sm:text-headline-lg text-maroon">
+                  <p className="font-headline text-headline-lg-mobile sm:text-headline-lg text-rose">
                     {ticket.name}
                   </p>
 
-                  <div className="flex flex-col gap-1.5 text-on-surface-muted pt-1">
+                  <div className="flex flex-col gap-1.5 text-wine/70 pt-1">
                     <div className="flex items-center justify-center sm:justify-start gap-2">
-                      <CalendarDays className="w-4 h-4 text-maroon" aria-hidden="true" />
+                      <CalendarDays className="w-4 h-4 text-amber" aria-hidden="true" />
                       <span className="font-body text-body-lg">{EVENT_INFO.dates}</span>
                     </div>
                     <div className="flex items-center justify-center sm:justify-start gap-2">
-                      <MapPin className="w-4 h-4 text-maroon" aria-hidden="true" />
+                      <MapPin className="w-4 h-4 text-amber" aria-hidden="true" />
                       <span className="font-body text-body-lg">{EVENT_INFO.location}</span>
                     </div>
                     <div className="flex items-center justify-center sm:justify-start gap-2">
-                      <Ticket className="w-4 h-4 text-maroon" aria-hidden="true" />
-                      <span className="font-body text-body-lg font-semibold text-on-surface tabular-nums">
+                      <Ticket className="w-4 h-4 text-amber" aria-hidden="true" />
+                      <span className="font-body text-body-lg font-semibold text-midnight/85 tabular-nums">
                         {ticket.serial ?? "Payment Pending"}
                       </span>
                     </div>
                   </div>
 
                   {ticket.status === "used" && (
-                    <div className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-success font-body text-body-md font-semibold pt-1">
+                    <div className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-green-600 font-body text-body-md font-semibold pt-1">
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                       Checked In
                     </div>
@@ -142,7 +142,7 @@ export default async function TicketPassPage({
                 </div>
 
                 {qrDataUrl ? (
-                  <div className="p-3 bg-cream rounded-xl border border-gold shadow-sm shrink-0">
+                  <div className="p-3 bg-white rounded-xl border border-amber shadow-sm shrink-0">
                     <Image
                       src={qrDataUrl}
                       alt={`QR Code for ${ticket.serial ?? ticket.name}`}
@@ -153,7 +153,7 @@ export default async function TicketPassPage({
                     />
                   </div>
                 ) : (
-                  <div className="w-44 h-44 rounded-xl border border-dashed border-gold bg-cream flex items-center justify-center text-center p-4 text-on-surface-muted text-body-md">
+                  <div className="w-44 h-44 rounded-xl border border-dashed border-amber bg-ivory-50 flex items-center justify-center text-center p-4 text-wine/70 text-body-md">
                     QR code unlocks once payment is confirmed
                   </div>
                 )}
@@ -161,11 +161,11 @@ export default async function TicketPassPage({
             </div>
 
             {/* Action Buttons */}
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xl mt-gutter-xl border-t border-outline-variant no-print">
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xl mt-gutter-xl border-t border-wine/20 no-print">
               {isPaid ? (
                 <a
                   href={`/api/tickets/${encodeURIComponent(ticket.qr_token)}/pdf`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-maroon text-cream border border-maroon px-gutter-xl py-3 font-label text-label-lg hover:bg-maroon-dark shadow-md transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-rose text-ivory border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-wine shadow-md transition-colors"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   Download Ticket
@@ -173,7 +173,7 @@ export default async function TicketPassPage({
               ) : (
                 <Link
                   href="/register"
-                  className="inline-flex items-center justify-center rounded-full bg-gold text-on-secondary border border-gold-light px-gutter-xl py-3 font-label text-label-lg"
+                  className="inline-flex items-center justify-center rounded-full bg-rose text-ivory border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-wine transition-colors"
                 >
                   Complete Registration
                 </Link>
@@ -183,7 +183,7 @@ export default async function TicketPassPage({
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-gold px-gutter-xl py-3 font-label text-label-lg hover:bg-gold/15 transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"
               >
                 Join WhatsApp Group
               </a>
@@ -192,14 +192,14 @@ export default async function TicketPassPage({
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-gold px-gutter-xl py-3 font-label text-label-lg hover:bg-gold/15 transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"
               >
                 Follow on Instagram
               </a>
             </div>
           </article>
 
-          <p className="font-body italic text-body-lg text-on-surface-muted text-center">
+          <p className="font-body italic text-body-lg text-ivory/75 text-center">
             See you at the event! ♥
           </p>
         </div>

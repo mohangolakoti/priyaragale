@@ -20,7 +20,7 @@ export function GoldButton({
   type = "button",
   disabled = false,
 }: GoldButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-gutter-sm rounded-full bg-gold text-on-secondary border border-gold-light px-gutter-xl py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-light shadow-md disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
+  const classes = `inline-flex items-center justify-center gap-gutter-sm rounded-full bg-amber text-midnight border border-amber px-gutter-xl py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-terracotta hover:border-terracotta hover:text-ivory shadow-md disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
 
   const content = (
     <>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Great_Vibes,
@@ -43,6 +43,10 @@ export const metadata: Metadata = {
     "Sing • Connect • Feel. Join us on 15–17 Jan 2027 in Kakinada for an intimate evening of timeless melodies with Thanmayee Pingali.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#4A0914",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,7 +57,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${greatVibes.variable} ${lato.variable} ${notoTelugu.variable}`}
     >
-      <body className="min-h-screen bg-cream text-on-surface font-body antialiased selection:bg-gold selection:text-on-secondary">
+      <body className="min-h-screen bg-ivory text-midnight/85 font-body antialiased selection:bg-amber selection:text-midnight">
         {children}
       </body>
     </html>

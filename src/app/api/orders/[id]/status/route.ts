@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { generateQrDataUrl, getTicketQrUrl } from "@/lib/tickets";
+import { getCashfreeOrderStatus } from "@/lib/cashfree";
+import { fulfillPaidOrder } from "@/lib/fulfillment";
 import type { OrderRow, TicketRow } from "@/types/database";
 
 export const runtime = "nodejs";
@@ -35,9 +37,78 @@ export async function GET(
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
-    const order = orderData as OrderRow;
+    let order = orderData as OrderRow;
+    let fulfillmentAttempted = false;
 
-    // Only reveal tickets & QR codes once webhook has marked the order PAID
+    // The customer return URL can arrive before the webhook. Verify pending
+    // orders against Cashfree directly so a missed/delayed webhook can recover.
+    if (order.status === "pending" && order.cashfree_order_id) {
+      try {
+        const cashfreeOrder = await getCashfreeOrderStatus(
+          order.cashfree_order_id
+        );
+
+        if (cashfreeOrder.orderStatus === "PAID") {
+          if (Math.round(cashfreeOrder.orderAmount) !== order.total_amount) {
+            console.error("Cashfree order amount mismatch:", {
+              orderId: order.id,
+              expected: order.total_amount,
+              received: cashfreeOrder.orderAmount,
+            });
+            return NextResponse.json(
+              { error: "Payment amount could not be verified." },
+              { status: 409 }
+            );
+          }
+
+          fulfillmentAttempted = true;
+          await fulfillPaidOrder(order.id, null);
+        }
+      } catch (err) {
+        // Keep returning the stored state; the client will retry this check.
+        console.error("Cashfree payment reconciliation failed:", err);
+      }
+
+      const { data: refreshedOrder, error: refreshErr } = await supabase
+        .from("orders")
+        .select("*")
+        .eq("id", order.id)
+        .single();
+
+      if (refreshErr || !refreshedOrder) {
+        throw new Error(
+          `Order refresh failed: ${refreshErr?.message ?? "Not found"}`
+        );
+      }
+      order = refreshedOrder as OrderRow;
+    }
+
+    // Retry an incomplete email delivery on subsequent status checks.
+    if (
+      order.status === "paid" &&
+      !order.email_sent_at &&
+      !fulfillmentAttempted
+    ) {
+      try {
+        await fulfillPaidOrder(order.id, order.cashfree_payment_id);
+      } catch (err) {
+        console.error("Paid order fulfillment retry failed:", err);
+      }
+
+      const { data: refreshedOrder, error: refreshErr } = await supabase
+        .from("orders")
+        .select("*")
+        .eq("id", order.id)
+        .single();
+
+      if (refreshErr || !refreshedOrder) {
+        throw new Error(
+          `Order refresh failed: ${refreshErr?.message ?? "Not found"}`
+        );
+      }
+      order = refreshedOrder as OrderRow;
+    }
+
     let tickets: Array<{
       id: string;
       serial: string | null;
@@ -50,11 +121,15 @@ export async function GET(
     }> = [];
 
     if (order.status === "paid") {
-      const { data: ticketRows } = await supabase
+      const { data: ticketRows, error: ticketErr } = await supabase
         .from("tickets")
         .select("id, serial, tier, name, qr_token, status, pdf_path")
         .eq("order_id", order.id)
         .order("created_at", { ascending: true });
+
+      if (ticketErr) {
+        throw new Error(`Ticket lookup failed: ${ticketErr.message}`);
+      }
 
       const rows = (ticketRows ?? []) as Array<
         Pick<TicketRow, "id" | "serial" | "tier" | "name" | "qr_token" | "status" | "pdf_path">

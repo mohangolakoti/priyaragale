@@ -9,12 +9,12 @@ export function Hero() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-gradient-to-b from-maroon via-maroon to-maroon-dark text-cream pt-gutter-xl pb-section"
+      className="relative overflow-hidden bg-hero-gradient text-ivory pt-gutter-xl pb-section"
     >
       {/* Warm stage radial lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,rgba(212,166,74,0.24),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,rgb(var(--color-amber-rgb)_/_0.22),transparent_55%)]"
       />
 
       {/* Soft bokeh bulbs */}
@@ -26,24 +26,24 @@ export function Hero() {
       {/* Hanging Edison Bulbs */}
       <EdisonBulbs className="absolute top-0 right-12 hidden md:flex" />
 
-      {/* Floating gold music notes */}
+      {/* Floating amber music notes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-w-6xl mx-auto">
         <svg
-          className="absolute top-14 left-1/2 w-6 h-6 text-gold-light/70"
+          className="absolute top-14 left-1/2 w-6 h-6 text-amber/75"
           viewBox="0 0 24 24"
           fill="currentColor"
         >
           <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
         </svg>
         <svg
-          className="absolute bottom-28 left-1/3 w-5 h-5 text-gold-pale/60"
+          className="absolute bottom-28 left-1/3 w-5 h-5 text-amber/60"
           viewBox="0 0 24 24"
           fill="currentColor"
         >
           <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
         </svg>
         <svg
-          className="absolute top-36 right-1/3 w-7 h-7 text-gold/50"
+          className="absolute top-36 right-1/3 w-7 h-7 text-amber/50"
           viewBox="0 0 24 24"
           fill="currentColor"
         >
@@ -54,38 +54,38 @@ export function Hero() {
       <div className="relative max-w-6xl mx-auto px-5 sm:px-gutter-lg pt-gutter-lg pb-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
         {/* Hero Left Copy */}
         <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-md z-10">
-          <h1 className="font-telugu text-display-lg-mobile sm:text-display-lg text-gold-light drop-shadow-sm">
+          <h1 className="font-telugu text-display-lg-mobile sm:text-display-lg text-amber drop-shadow-sm">
             {EVENT_INFO.titleTelugu}
           </h1>
 
-          <p className="font-script text-script-lg-mobile sm:text-script-lg text-gold-pale -mt-gutter-sm">
+          <p className="font-script text-script-lg-mobile sm:text-script-lg text-ivory -mt-gutter-sm">
             {EVENT_INFO.subtitle}
           </p>
 
           <div className="flex items-center gap-gutter-md w-full max-w-md justify-center lg:justify-start my-gutter-xs">
-            <span className="h-px flex-1 bg-gold/60" />
-            <span className="font-label text-label-sm text-gold-pale uppercase whitespace-nowrap">
+            <span className="h-px flex-1 bg-amber/60" />
+            <span className="font-label text-label-sm text-ivory/75 uppercase whitespace-nowrap">
               {EVENT_INFO.tagline}
             </span>
-            <span className="h-px flex-1 bg-gold/60" />
+            <span className="h-px flex-1 bg-amber/60" />
           </div>
 
-          <p className="font-body text-body-lg text-cream/90 max-w-lg text-pretty">
+          <p className="font-body text-body-lg text-ivory max-w-lg text-pretty">
             {EVENT_INFO.description}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-gutter-lg text-gold-pale pt-gutter-xs">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-gutter-lg text-ivory/75 pt-gutter-xs">
             <div className="flex items-center gap-gutter-sm">
-              <CalendarDays className="w-5 h-5 text-gold-light" aria-hidden="true" />
+              <CalendarDays className="w-5 h-5 text-amber" aria-hidden="true" />
               <span className="font-body text-body-md font-semibold">
                 {EVENT_INFO.dates}
               </span>
             </div>
-            <span aria-hidden="true" className="text-gold/60">
+            <span aria-hidden="true" className="text-amber/60">
               |
             </span>
             <div className="flex items-center gap-gutter-sm">
-              <MapPin className="w-5 h-5 text-gold-light" aria-hidden="true" />
+              <MapPin className="w-5 h-5 text-amber" aria-hidden="true" />
               <span className="font-body text-body-md font-semibold">
                 {EVENT_INFO.location}
               </span>
@@ -99,16 +99,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Hero Right Visual: Vintage Gold Microphone */}
+        {/* Hero Right Visual: Transparent Gold Vintage Microphone */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
-          <div className="relative w-72 sm:w-80 lg:w-96 aspect-[4/5] rounded-xl overflow-hidden border border-gold/30 bg-maroon-dark/40 shadow-2xl">
+          <div className="relative w-64 sm:w-80 lg:w-96 aspect-[3/4]">
             <Image
               src={HOME_COPY.heroMicImage}
               alt={HOME_COPY.heroMicAlt}
               fill
               priority
-              sizes="(max-width: 1024px) 320px, 384px"
-              className="object-cover mix-blend-lighten opacity-95"
+              sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 384px"
+              className="object-contain object-center drop-shadow-[0_18px_36px_rgba(13,4,7,0.65)]"
             />
           </div>
         </div>

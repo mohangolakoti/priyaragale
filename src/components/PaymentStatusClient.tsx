@@ -67,19 +67,20 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
 
         setData(json);
 
-        // Poll while webhook hasn't finalized yet (up to ~2 minutes)
+        // Continue checking pending payments and incomplete ticket fulfillment.
         const allPdfsReady =
           json.status === "paid" &&
           json.tickets.length > 0 &&
           json.tickets.every((t) => t.pdfReady);
+        const shouldPoll =
+          (json.status === "pending" && polls < 40) ||
+          (json.status === "paid" &&
+            (!allPdfsReady ? polls < 40 : !json.emailSent && polls < 44));
 
-        if (
-          (json.status === "pending" || (json.status === "paid" && !allPdfsReady)) &&
-          polls < 40
-        ) {
+        if (shouldPoll) {
           timer = setTimeout(() => {
             setPolls((p) => p + 1);
-          }, 3000);
+          }, json.status === "paid" && allPdfsReady ? 10000 : 3000);
         }
       } catch {
         if (!cancelled) {
@@ -99,16 +100,16 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
   if (!orderId) {
     return (
       <div className="max-w-xl mx-auto text-center py-12 flex flex-col items-center gap-4">
-        <XCircle className="w-14 h-14 text-error" />
-        <h1 className="font-headline text-headline-lg text-on-surface">
+        <XCircle className="w-14 h-14 text-red-600" />
+        <h1 className="font-headline text-headline-lg text-wine">
           Missing Order ID
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted">
+        <p className="font-body text-body-lg text-wine/70">
           We couldn&apos;t identify your order. Please return to the registration page.
         </p>
         <Link
           href="/register"
-          className="rounded-full bg-gold text-on-secondary border border-gold-light px-8 py-3 font-label text-label-lg"
+          className="rounded-full bg-rose text-ivory border border-rose px-8 py-3 font-label text-label-lg hover:bg-wine transition-colors"
         >
           Back to Register
         </Link>
@@ -119,14 +120,14 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
   if (error) {
     return (
       <div className="max-w-xl mx-auto text-center py-12 flex flex-col items-center gap-4">
-        <XCircle className="w-14 h-14 text-error" />
-        <h1 className="font-headline text-headline-lg text-on-surface">
+        <XCircle className="w-14 h-14 text-red-600" />
+        <h1 className="font-headline text-headline-lg text-wine">
           Order Not Found
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted">{error}</p>
+        <p className="font-body text-body-lg text-wine/70">{error}</p>
         <Link
           href="/register"
-          className="rounded-full bg-gold text-on-secondary border border-gold-light px-8 py-3 font-label text-label-lg"
+          className="rounded-full bg-rose text-ivory border border-rose px-8 py-3 font-label text-label-lg hover:bg-wine transition-colors"
         >
           Register Again
         </Link>
@@ -137,23 +138,23 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
   if (!data || data.status === "pending") {
     return (
       <div className="max-w-xl mx-auto text-center py-14 flex flex-col items-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-gold/20 border border-gold text-maroon flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full bg-amber-soft border border-amber text-wine flex items-center justify-center">
           <Clock className="w-8 h-8" />
         </div>
-        <h1 className="font-headline text-headline-lg text-on-surface">
+        <h1 className="font-headline text-headline-lg text-wine">
           Confirming Your Payment
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted text-pretty">
-          We are waiting for payment confirmation from Cashfree. This page updates automatically once our server verifies the payment webhook.
+        <p className="font-body text-body-lg text-wine/70 text-pretty">
+          We are waiting for our server to verify your payment with Cashfree. This page updates automatically when payment is confirmed.
         </p>
-        <div className="inline-flex items-center gap-2 text-maroon font-body text-body-md">
+        <div className="inline-flex items-center gap-2 text-rose font-body text-body-md">
           <Loader2 className="w-4 h-4 animate-spin" />
           Checking order <span className="font-semibold tabular-nums">{orderId}</span>
         </div>
         <button
           type="button"
           onClick={() => setPolls((p) => p + 1)}
-          className="mt-2 rounded-full border border-gold px-6 py-2 font-label text-label-lg text-on-surface hover:bg-gold/15"
+          className="mt-2 rounded-full border border-rose px-6 py-2 font-label text-label-lg text-rose hover:bg-rose hover:text-ivory transition-colors"
         >
           Refresh Status
         </button>
@@ -164,18 +165,18 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
   if (data.status === "failed") {
     return (
       <div className="max-w-xl mx-auto text-center py-14 flex flex-col items-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-error text-white flex items-center justify-center shadow-md">
+        <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md">
           <XCircle className="w-9 h-9" />
         </div>
-        <h1 className="font-headline text-headline-lg text-on-surface">
+        <h1 className="font-headline text-headline-lg text-wine">
           Payment Failed
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted">
+        <p className="font-body text-body-lg text-wine/70">
           Your payment for order <strong>{data.orderId}</strong> ({formatINR(data.totalAmount)}) was not completed. No tickets were issued.
         </p>
         <Link
           href="/register"
-          className="mt-2 rounded-full bg-maroon text-cream px-8 py-3 font-label text-label-lg hover:bg-maroon-dark"
+          className="mt-2 rounded-full bg-rose text-ivory px-8 py-3 font-label text-label-lg hover:bg-wine transition-colors"
         >
           Try Again
         </Link>
@@ -183,43 +184,40 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
     );
   }
 
-  // PAID — render individual ticket cards matching Stitch reference
+  // PAID — render individual ticket cards
   return (
     <div className="max-w-4xl mx-auto flex flex-col items-center gap-gutter-xl">
       <div className="flex flex-col items-center text-center gap-gutter-sm">
-        <div className="w-16 h-16 rounded-full bg-success text-white flex items-center justify-center shadow-md">
+        <div className="w-16 h-16 rounded-full bg-green-600 text-white flex items-center justify-center shadow-md">
           <Check className="w-9 h-9" strokeWidth={2.5} />
         </div>
-        <h1 className="font-headline text-headline-lg text-on-surface pt-gutter-xs">
+        <h1 className="font-headline text-headline-lg text-wine pt-gutter-xs">
           Payment Successful!
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted">
-          Your tickets have been generated for {data.buyerName}.{" "}
-          {data.emailSent
-            ? "All PDF passes have been emailed to you."
-            : "You can download your passes below."}
+        <p className="font-body text-body-lg text-wine/70">
+          Your tickets have been generated for {data.buyerName}. You can download your passes below.
         </p>
       </div>
 
       {/* Payment Breakdown */}
-      <div className="w-full max-w-md rounded-lg border border-gold/70 bg-surface-container p-gutter-md flex flex-col gap-2 font-body text-body-md">
-        <div className="flex items-center justify-between text-on-surface">
+      <div className="w-full max-w-md rounded-lg border border-amber/70 bg-ivory-50 p-gutter-md flex flex-col gap-2 font-body text-body-md">
+        <div className="flex items-center justify-between text-midnight/85">
           <span>Subtotal</span>
           <span className="tabular-nums">{formatINR(data.subtotal)}</span>
         </div>
         {data.discount > 0 && (
-          <div className="flex items-center justify-between text-success font-semibold">
+          <div className="flex items-center justify-between text-green-600 font-semibold">
             <span>Pair discount</span>
             <span className="tabular-nums">−{formatINR(data.discount)}</span>
           </div>
         )}
-        <div className="flex items-center justify-between text-on-surface-muted">
+        <div className="flex items-center justify-between text-rose">
           <span>Platform fee</span>
           <span className="tabular-nums">{formatINR(data.platformFee)}</span>
         </div>
-        <div className="flex items-center justify-between border-t border-outline-variant pt-2 font-bold text-on-surface">
+        <div className="flex items-center justify-between border-t border-wine/20 pt-2 font-bold text-wine">
           <span>Total</span>
-          <span className="text-maroon tabular-nums">{formatINR(data.totalAmount)}</span>
+          <span className="tabular-nums">{formatINR(data.totalAmount)}</span>
         </div>
       </div>
 
@@ -227,17 +225,17 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
         {data.tickets.map((ticket) => (
           <article
             key={ticket.id}
-            className="relative overflow-hidden rounded-xl border-2 border-dashed border-gold bg-surface-container/70 p-6 sm:p-gutter-xl shadow-md"
+            className="relative overflow-hidden rounded-xl border-2 border-dashed border-amber bg-ivory-50 p-6 sm:p-gutter-xl shadow-md"
           >
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
-              <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left gap-1 md:border-r md:border-dashed md:border-gold/60 md:pr-gutter-lg">
-                <span className="font-telugu text-display-lg-mobile text-maroon">
+              <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left gap-1 md:border-r md:border-dashed md:border-amber/60 md:pr-gutter-lg">
+                <span className="font-telugu text-display-lg-mobile text-wine">
                   {EVENT_INFO.titleTelugu}
                 </span>
-                <span className="font-label text-label-sm text-on-surface uppercase tracking-widest">
+                <span className="font-label text-label-sm text-rose uppercase tracking-widest">
                   PRIYA RAAGALE
                 </span>
-                <span className="font-script text-script-lg-mobile text-on-surface-muted">
+                <span className="font-script text-script-lg-mobile text-wine/70">
                   {EVENT_INFO.subtitle}
                 </span>
               </div>
@@ -245,31 +243,31 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
               <div className="md:col-span-7 flex flex-col sm:flex-row items-center justify-between gap-gutter-lg">
                 <div className="flex flex-col gap-1.5 text-center sm:text-left">
                   <div className="flex items-center justify-center sm:justify-start gap-2">
-                    <h2 className="font-headline text-title-lg text-on-surface">
+                    <h2 className="font-headline text-title-lg text-wine">
                       Your Event Pass
                     </h2>
-                    <span className="font-label text-[10px] tracking-[2px] uppercase rounded-full bg-gold/25 border border-gold px-2.5 py-0.5 text-on-secondary">
+                    <span className="font-label text-[10px] tracking-[2px] uppercase rounded-full bg-terracotta/15 border border-terracotta/50 px-2.5 py-0.5 text-wine">
                       {ticket.tier}
                     </span>
                   </div>
-                  <p className="font-headline text-headline-md text-maroon">
+                  <p className="font-headline text-headline-md text-rose">
                     {ticket.name}
                   </p>
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-on-surface-muted text-body-md">
-                    <CalendarDays className="w-4 h-4 text-maroon" aria-hidden="true" />
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-wine/70 text-body-md">
+                    <CalendarDays className="w-4 h-4 text-amber" aria-hidden="true" />
                     {EVENT_INFO.dates}
                   </div>
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-on-surface-muted text-body-md">
-                    <MapPin className="w-4 h-4 text-maroon" aria-hidden="true" />
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-wine/70 text-body-md">
+                    <MapPin className="w-4 h-4 text-amber" aria-hidden="true" />
                     {EVENT_INFO.location}
                   </div>
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-on-surface font-semibold text-body-md tabular-nums">
-                    <Ticket className="w-4 h-4 text-maroon" aria-hidden="true" />
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-midnight/85 font-semibold text-body-md tabular-nums">
+                    <Ticket className="w-4 h-4 text-amber" aria-hidden="true" />
                     {ticket.serial ?? "Generating..."}
                   </div>
                 </div>
 
-                <div className="p-2 bg-cream rounded-lg border border-gold shrink-0">
+                <div className="p-2 bg-white rounded-lg border border-amber shrink-0">
                   <Image
                     src={ticket.qrDataUrl}
                     alt={`QR Code for ${ticket.serial ?? ticket.name}`}
@@ -282,17 +280,17 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center justify-center sm:justify-end gap-3 pt-gutter-lg mt-gutter-lg border-t border-outline-variant">
+            <div className="relative z-10 flex flex-wrap items-center justify-center sm:justify-end gap-3 pt-gutter-lg mt-gutter-lg border-t border-wine/20">
               <a
                 href={`/api/tickets/${encodeURIComponent(ticket.qr_token)}/pdf`}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon text-cream border border-maroon px-6 py-2 font-label text-label-lg hover:bg-maroon-dark transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-rose text-ivory border border-rose px-6 py-2 font-label text-label-lg hover:bg-wine transition-colors"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 Download Ticket
               </a>
               <Link
                 href={`/ticket/${encodeURIComponent(ticket.qr_token)}`}
-                className="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-gold px-6 py-2 font-label text-label-lg hover:bg-gold/15 transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-6 py-2 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"
               >
                 Open Pass
               </Link>
@@ -300,7 +298,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-gold px-6 py-2 font-label text-label-lg hover:bg-gold/15 transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-6 py-2 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"
               >
                 Join WhatsApp Group
               </a>
@@ -308,7 +306,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-gold px-6 py-2 font-label text-label-lg hover:bg-gold/15 transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-6 py-2 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"
               >
                 Follow on Instagram
               </a>
@@ -317,7 +315,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
         ))}
       </div>
 
-      <p className="font-body italic text-body-lg text-on-surface-muted text-center pt-gutter-sm">
+      <p className="font-body italic text-body-lg text-wine/70 text-center pt-gutter-sm">
         See you at the event! ♥
       </p>
     </div>

@@ -32,11 +32,14 @@
 - **Icons:** `lucide-react`
 
 ## Design Tokens
-- Maroon: `#5A0F24` (default), `#3B0A18` (dark / midnight)
-- Gold: `#D4A64A` (default), `#F0BF60` (light), `#FFDEA5` (pale)
-- Cream: `#FBF3E4`, Surface container: `#F8F0E1`, Outline variant: `#E9E2D3`
-- On-surface: `#26181A`, Muted: `#544244`
-- Status: Success `#1F7A4C`, Warning `#B45309`, Error `#B91C1C`
+- Midnight Black: `#0D0407` (`midnight` — deep base, shadows, body text at 85% opacity on ivory)
+- Deep Wine: `#4A0914` (`wine` — main maroon, header/hero/footer gradients, headings on ivory, muted text at 70% opacity, meta `theme-color`)
+- Crimson Rose: `#8E182A` (`rose` — primary buttons on light backgrounds, links, error text, selected emphasis)
+- Warm Terracotta: `#C95E46` (`terracotta` — secondary accent, hover state on dark CTAs, nudge/badge highlights)
+- Golden Amber: `#E09E3C` (`amber` — borders, icons, music notes, focus rings, primary CTA on dark backgrounds; `amber-soft` = `rgba(224, 158, 60, 0.15)`)
+- Warm Ivory: `#FCEAD1` (`ivory` — light sections, cards, form background; `ivory-50` = `#FFF7EB` for inner card surfaces)
+- Semantic Status (distinct from brand): Success `green-600`, Warning `amber-500`, Error `red-600`
+- Gradients: `bg-hero-gradient` (`#0D0407 → #4A0914 55% → #8E182A`), `bg-footer-gradient` / `bg-page-gradient` (`#4A0914 → #0D0407`)
 
 ## Database Schema (`supabase/migrations/001_init.sql`, `002_pricing.sql`)
 - `public.orders`: `id`, `buyer_name`, `buyer_email`, `buyer_phone`, `subtotal`, `discount`, `platform_fee`, `total_amount`, `status` (`pending` | `paid` | `failed`), `cashfree_order_id` (unique), `cashfree_payment_id`, `email_sent_at`, `created_at`
@@ -66,8 +69,8 @@
 
 ### API Routes
 - `POST /api/orders` — Validates attendees (Zod), prices server-side, creates pending order & tickets, persists `cashfree_order_id`, creates Cashfree session
-- `GET /api/orders/[id]/status` — Looks up by UUID or `cashfree_order_id`; reveals tickets/QRs only when `status === 'paid'`
-- `POST /api/cashfree/webhook` — Verifies HMAC-SHA256 signature & timestamp skew, checks amount, calls `fulfillPaidOrder()` (idempotent) or marks `failed`
+- `GET /api/orders/[id]/status` — Looks up by UUID or `cashfree_order_id`; reconciles pending orders against Cashfree and reveals tickets/QRs only when `status === 'paid'`
+- `POST /api/cashfree/webhook` — Verifies HMAC-SHA256 signature & timestamp skew, checks amount, calls `fulfillPaidOrder()` (idempotent/retryable) or marks `failed`
 - `POST /api/webhooks/cashfree` — Re-export alias of `/api/cashfree/webhook`
 - `GET /api/tickets/[token]/pdf` — Serves stored ticket PDF or regenerates on the fly (403 while `pending`)
 - `GET /api/admin/verify` — Verifies logged-in Supabase user is in `public.admins`

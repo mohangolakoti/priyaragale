@@ -139,12 +139,12 @@ export function AdminDashboard() {
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-wine/20 pb-gutter-lg">
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">
+          <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-wine">
             Ticket &amp; Check-in Dashboard
           </h1>
-          <p className="font-body text-body-md text-on-surface-muted">
+          <p className="font-body text-body-md text-wine/70">
             {EVENT_INFO.fullTitle} • {EVENT_INFO.dates} • {EVENT_INFO.location}
           </p>
         </div>
@@ -154,14 +154,14 @@ export function AdminDashboard() {
             type="button"
             onClick={fetchTickets}
             aria-label="Refresh tickets"
-            className="inline-flex items-center justify-center rounded-full border border-gold p-2.5 text-on-surface hover:bg-gold/15 transition-colors"
+            className="inline-flex items-center justify-center rounded-full border border-rose p-2.5 text-rose hover:bg-rose hover:text-ivory transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
           </button>
 
           <a
             href={exportUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-secondary border border-gold-light px-gutter-xl py-2.5 font-label text-label-lg hover:bg-gold-light shadow-sm transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-rose text-ivory border border-rose px-gutter-xl py-2.5 font-label text-label-lg hover:bg-wine shadow-sm transition-colors shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             Export CSV
@@ -171,53 +171,53 @@ export function AdminDashboard() {
 
       {/* Stat Cards */}
       <section aria-label="Event Metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-        <div className="rounded-lg border border-gold/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
+        <div className="rounded-lg border border-amber/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-body text-body-md text-on-surface-muted">
+            <span className="font-body text-body-md text-wine/70">
               Total Tickets
             </span>
-            <Ticket className="w-5 h-5 text-maroon" aria-hidden="true" />
+            <Ticket className="w-5 h-5 text-amber" aria-hidden="true" />
           </div>
-          <span className="font-headline text-headline-lg text-maroon tabular-nums">
+          <span className="font-headline text-headline-lg text-wine tabular-nums">
             {stats.totalTickets}
           </span>
         </div>
 
-        <div className="rounded-lg border border-gold/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
+        <div className="rounded-lg border border-amber/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-body text-body-md text-on-surface-muted">
+            <span className="font-body text-body-md text-wine/70">
               Revenue
             </span>
-            <IndianRupee className="w-5 h-5 text-maroon" aria-hidden="true" />
+            <IndianRupee className="w-5 h-5 text-amber" aria-hidden="true" />
           </div>
-          <span className="font-headline text-headline-lg text-maroon tabular-nums">
+          <span className="font-headline text-headline-lg text-wine tabular-nums">
             {formatINR(stats.revenue)}
           </span>
-          <span className="font-body text-xs text-on-surface-muted tabular-nums">
+          <span className="font-body text-xs text-wine/70 tabular-nums">
             incl. {formatINR(stats.platformFees)} platform fees
           </span>
         </div>
 
-        <div className="rounded-lg border border-gold/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
+        <div className="rounded-lg border border-amber/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-body text-body-md text-on-surface-muted">
+            <span className="font-body text-body-md text-wine/70">
               Checked In
             </span>
-            <CheckCircle2 className="w-5 h-5 text-success" aria-hidden="true" />
+            <CheckCircle2 className="w-5 h-5 text-green-600" aria-hidden="true" />
           </div>
-          <span className="font-headline text-headline-lg text-success tabular-nums">
+          <span className="font-headline text-headline-lg text-green-600 tabular-nums">
             {stats.checkedIn}
           </span>
         </div>
 
-        <div className="rounded-lg border border-gold/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
+        <div className="rounded-lg border border-amber/70 bg-white p-gutter-lg flex flex-col gap-1 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-body text-body-md text-on-surface-muted">
+            <span className="font-body text-body-md text-wine/70">
               Remaining
             </span>
-            <Clock className="w-5 h-5 text-warning" aria-hidden="true" />
+            <Clock className="w-5 h-5 text-amber-500" aria-hidden="true" />
           </div>
-          <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+          <span className="font-headline text-headline-lg text-wine tabular-nums">
             {stats.remaining}
           </span>
         </div>
@@ -227,7 +227,7 @@ export function AdminDashboard() {
       <section aria-label="Filters" className="flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
         <div className="relative flex-1">
           <Search
-            className="w-4 h-4 text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-wine/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -239,7 +239,7 @@ export function AdminDashboard() {
             }}
             placeholder="Search by serial, name, email, phone, or song..."
             aria-label="Search attendees"
-            className="w-full rounded-lg border border-outline-variant bg-white pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="w-full rounded-lg border border-wine/25 bg-white pl-10 pr-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
           />
         </div>
 
@@ -251,7 +251,7 @@ export function AdminDashboard() {
               setPage(1);
             }}
             aria-label="Filter by Tier"
-            className="rounded-lg border border-outline-variant bg-white px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="rounded-lg border border-wine/25 bg-white px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
           >
             <option value="all">All Tiers</option>
             <option value="Standard">Standard</option>
@@ -266,7 +266,7 @@ export function AdminDashboard() {
               setPage(1);
             }}
             aria-label="Filter by Status"
-            className="rounded-lg border border-outline-variant bg-white px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="rounded-lg border border-wine/25 bg-white px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
           >
             <option value="all">All Paid Statuses</option>
             <option value="used">Checked In</option>
@@ -276,22 +276,22 @@ export function AdminDashboard() {
       </section>
 
       {notice && (
-        <div role="status" className="rounded-lg border border-success/40 bg-success/10 text-success px-4 py-3 text-body-md">
+        <div role="status" className="rounded-lg border border-green-600/40 bg-green-50 text-green-700 px-4 py-3 text-body-md">
           {notice}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-lg border border-error/40 bg-error/10 text-error px-4 py-3 text-body-md">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 text-rose px-4 py-3 text-body-md">
           {error}
         </div>
       )}
 
       {/* Attendee Table */}
-      <section aria-label="Attendee Registrations" className="rounded-lg border border-gold/70 bg-white overflow-hidden shadow-sm">
+      <section aria-label="Attendee Registrations" className="rounded-lg border border-amber/70 bg-white overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-maroon text-cream border-b border-gold/50">
+            <thead className="bg-wine text-ivory border-b border-amber/50">
               <tr>
                 {["Serial", "Name", "Age", "Gender", "Contact", "Email", "Tier", "Song", "Status", "Check-in", "Action"].map(
                   (col) => (
@@ -306,16 +306,16 @@ export function AdminDashboard() {
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-outline-variant">
+            <tbody className="divide-y divide-wine/15">
               {loading && tickets.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
+                  <td colSpan={11} className="px-4 py-10 text-center text-wine/70 font-body text-body-md">
                     Loading registrations...
                   </td>
                 </tr>
               ) : tickets.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-10 text-center text-on-surface-muted font-body text-body-md">
+                  <td colSpan={11} className="px-4 py-10 text-center text-wine/70 font-body text-body-md">
                     No matching registrations found.
                   </td>
                 </tr>
@@ -323,58 +323,58 @@ export function AdminDashboard() {
                 tickets.map((t) => (
                   <tr
                     key={t.id}
-                    className="hover:bg-cream/60 transition-colors duration-state-change"
+                    className="hover:bg-ivory-50 transition-colors duration-state-change"
                   >
-                    <td className="px-3 py-2.5 font-body text-body-md text-maroon tabular-nums whitespace-nowrap font-semibold">
+                    <td className="px-3 py-2.5 font-body text-body-md text-rose tabular-nums whitespace-nowrap font-semibold">
                       {t.serial ?? "—"}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-body text-body-md text-midnight/85 whitespace-nowrap">
                       {t.name}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums">
+                    <td className="px-3 py-2.5 font-body text-body-md text-midnight/85 tabular-nums">
                       {t.age}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-body text-body-md text-wine/70 whitespace-nowrap">
                       {t.gender}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-body text-body-md text-midnight/85 tabular-nums whitespace-nowrap">
                       {t.contact}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-body text-body-md text-wine/70 whitespace-nowrap">
                       {t.email}
                     </td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       <span
                         className={`font-label text-[10px] tracking-[1.5px] uppercase rounded-full px-2.5 py-0.5 ${
                           t.tier === "VIP"
-                            ? "bg-maroon text-cream"
+                            ? "bg-wine text-ivory"
                             : t.tier === "Premium"
-                            ? "bg-gold/25 border border-gold text-on-secondary"
-                            : "bg-cream border border-gold text-on-surface"
+                            ? "bg-terracotta/15 border border-terracotta/50 text-wine"
+                            : "bg-ivory border border-amber text-wine"
                         }`}
                       >
                         {t.tier}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface whitespace-nowrap max-w-[180px] truncate">
+                    <td className="px-3 py-2.5 font-body text-body-md text-midnight/85 whitespace-nowrap max-w-[180px] truncate">
                       {t.song_request || "—"}
                     </td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       {t.status === "used" ? (
-                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-success text-white px-2.5 py-0.5">
+                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-green-600 text-white px-2.5 py-0.5">
                           Checked In
                         </span>
                       ) : t.status === "valid" ? (
-                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-gold/20 border border-gold text-on-secondary px-2.5 py-0.5">
+                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-amber-soft border border-amber text-wine px-2.5 py-0.5">
                           Valid
                         </span>
                       ) : (
-                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-surface-container border border-outline-variant text-on-surface-muted px-2.5 py-0.5">
+                        <span className="font-label text-[10px] tracking-[1.5px] uppercase rounded-full bg-ivory-50 border border-wine/20 text-wine/70 px-2.5 py-0.5">
                           Pending
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-body text-body-md text-wine/70 tabular-nums whitespace-nowrap">
                       {formatTime(t.checked_in_at)}
                     </td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
@@ -383,7 +383,7 @@ export function AdminDashboard() {
                           type="button"
                           onClick={() => handleResendEmail(t.order_id)}
                           disabled={resendingOrderId === t.order_id}
-                          className="inline-flex items-center gap-1 rounded-full border border-maroon/30 px-3 py-1 font-label text-[11px] text-maroon hover:bg-maroon hover:text-cream transition-colors disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded-full border border-rose px-3 py-1 font-label text-[11px] text-rose hover:bg-rose hover:text-ivory transition-colors disabled:opacity-60"
                         >
                           {resendingOrderId === t.order_id ? (
                             <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
@@ -393,7 +393,7 @@ export function AdminDashboard() {
                           Resend
                         </button>
                       ) : (
-                        <span className="text-on-surface-muted text-xs">—</span>
+                        <span className="text-wine/70 text-xs">—</span>
                       )}
                     </td>
                   </tr>
@@ -404,8 +404,8 @@ export function AdminDashboard() {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between gap-4 border-t border-outline-variant px-4 py-3 bg-surface-container/40">
-          <span className="font-body text-body-md text-on-surface-muted tabular-nums">
+        <div className="flex items-center justify-between gap-4 border-t border-wine/15 px-4 py-3 bg-ivory-50">
+          <span className="font-body text-body-md text-wine/70 tabular-nums">
             {pagination.total} ticket{pagination.total === 1 ? "" : "s"} • Page {pagination.page} of {pagination.totalPages}
           </span>
           <div className="flex items-center gap-2">
@@ -413,7 +413,7 @@ export function AdminDashboard() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={pagination.page <= 1 || loading}
-              className="inline-flex items-center gap-1 rounded-full border border-gold/70 bg-white px-3 py-1.5 font-label text-xs text-on-surface hover:bg-gold/15 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1 rounded-full border border-rose/60 bg-white px-3 py-1.5 font-label text-xs text-rose hover:bg-rose hover:text-ivory disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
               Prev
@@ -422,7 +422,7 @@ export function AdminDashboard() {
               type="button"
               onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
               disabled={pagination.page >= pagination.totalPages || loading}
-              className="inline-flex items-center gap-1 rounded-full border border-gold/70 bg-white px-3 py-1.5 font-label text-xs text-on-surface hover:bg-gold/15 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1 rounded-full border border-rose/60 bg-white px-3 py-1.5 font-label text-xs text-rose hover:bg-rose hover:text-ivory disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Next
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

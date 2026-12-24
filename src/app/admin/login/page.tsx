@@ -17,19 +17,19 @@ export default async function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-maroon via-maroon to-maroon-dark px-5 py-12">
-      <div className="w-full max-w-md bg-cream rounded-xl border border-gold shadow-2xl p-6 sm:p-gutter-xl flex flex-col gap-gutter-lg">
-        <div className="flex flex-col items-center text-center gap-1 border-b border-outline-variant pb-gutter-md">
-          <span className="font-telugu text-headline-md text-maroon">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-page-gradient px-5 py-12">
+      <div className="w-full max-w-md bg-ivory rounded-xl border border-amber shadow-2xl p-6 sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div className="flex flex-col items-center text-center gap-1 border-b border-wine/20 pb-gutter-md">
+          <span className="font-telugu text-headline-md text-wine">
             {EVENT_INFO.titleTelugu}
           </span>
-          <span className="font-label text-[10px] tracking-[2.4px] uppercase text-on-surface-muted">
+          <span className="font-label text-[10px] tracking-[2.4px] uppercase text-wine/70">
             Admin Portal
           </span>
-          <h1 className="font-headline text-headline-md text-on-surface pt-2">
+          <h1 className="font-headline text-headline-md text-wine pt-2">
             Sign In
           </h1>
-          <p className="font-body text-body-md text-on-surface-muted">
+          <p className="font-body text-body-md text-wine/70">
             Restricted to authorized organisers.
           </p>
         </div>
@@ -39,7 +39,7 @@ export default async function AdminLoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="font-body text-body-md text-maroon hover:underline"
+            className="font-body text-body-md text-rose hover:underline"
           >
             ← Back to Event Home
           </Link>

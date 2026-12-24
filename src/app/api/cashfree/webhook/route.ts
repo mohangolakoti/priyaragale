@@ -60,11 +60,6 @@ export async function POST(req: Request) {
       event.paymentStatus === "FAILED";
 
     if (isSuccessEvent) {
-      // Idempotency: if already paid, return 200 without doing anything
-      if (order.status === "paid") {
-        return NextResponse.json({ received: true, alreadyPaid: true });
-      }
-
       const paidAmount = event.paymentAmount ?? event.orderAmount;
       if (
         paidAmount !== null &&

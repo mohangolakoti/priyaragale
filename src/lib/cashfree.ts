@@ -35,6 +35,11 @@ export interface CreateCashfreeOrderResult {
   environment: "sandbox" | "production";
 }
 
+export interface CashfreeOrderStatus {
+  orderStatus: string;
+  orderAmount: number;
+}
+
 function normalizeCashfreePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
   return digits.length >= 10 ? digits.slice(-10) : digits;
@@ -101,6 +106,56 @@ export async function createCashfreeOrder(
     cfOrderId: String(data.cf_order_id ?? input.orderId),
     paymentSessionId: data.payment_session_id,
     environment: env,
+  };
+}
+
+/**
+ * Fetches the authoritative order state directly from Cashfree.
+ */
+export async function getCashfreeOrderStatus(
+  orderId: string
+): Promise<CashfreeOrderStatus> {
+  const { baseUrl, appId, secretKey, apiVersion } = getCashfreeConfig();
+
+  if (!appId || !secretKey) {
+    throw new Error("Cashfree credentials are not configured.");
+  }
+
+  const response = await fetch(
+    `${baseUrl}/orders/${encodeURIComponent(orderId)}`,
+    {
+      method: "GET",
+      headers: {
+        "x-api-version": apiVersion,
+        "x-client-id": appId,
+        "x-client-secret": secretKey,
+      },
+      cache: "no-store",
+    }
+  );
+  const data = (await response.json()) as {
+    order_status?: unknown;
+    order_amount?: unknown;
+    message?: string;
+  };
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || `Cashfree order lookup failed (HTTP ${response.status})`
+    );
+  }
+
+  const orderAmount = Number(data.order_amount);
+  if (
+    typeof data.order_status !== "string" ||
+    !Number.isFinite(orderAmount)
+  ) {
+    throw new Error("Cashfree returned an invalid order status response.");
+  }
+
+  return {
+    orderStatus: data.order_status.toUpperCase(),
+    orderAmount,
   };
 }
 

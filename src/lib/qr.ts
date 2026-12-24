@@ -18,7 +18,7 @@ export async function generateQrPngBuffer(data: string): Promise<Buffer> {
     margin: 2,
     width: 320,
     color: {
-      dark: "#26181A",
+      dark: "#0D0407",
       light: "#FFFFFF",
     },
   });
@@ -33,7 +33,7 @@ export async function generateQrDataUrl(data: string): Promise<string> {
     margin: 2,
     width: 320,
     color: {
-      dark: "#26181A",
+      dark: "#0D0407",
       light: "#FFFFFF",
     },
   });

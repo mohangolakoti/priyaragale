@@ -5,13 +5,13 @@ import { InstagramIcon, SpotifyIcon, YouTubeIcon } from "@/components/SocialIcon
 
 export function SingerSection() {
   return (
-    <section id="singer" className="bg-cream py-section">
+    <section id="singer" className="bg-ivory py-section">
       <div className="max-w-5xl mx-auto px-5 sm:px-gutter-lg">
         <SectionTitle>{HOME_COPY.singerSectionTitle}</SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
           <div className="md:col-span-5">
-            <div className="relative w-full h-72 sm:h-80 rounded-lg overflow-hidden border border-gold bg-maroon-dark shadow-sm">
+            <div className="relative w-full h-72 sm:h-80 rounded-lg overflow-hidden border border-amber bg-midnight shadow-sm">
               <Image
                 src={SINGER_INFO.photo}
                 alt={`${SINGER_INFO.name} performing live on stage`}
@@ -23,13 +23,13 @@ export function SingerSection() {
           </div>
 
           <div className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
-            <h3 className="font-headline text-headline-md text-on-surface">
+            <h3 className="font-headline text-headline-md text-wine">
               {SINGER_INFO.name}
             </h3>
-            <p className="font-title text-title-lg italic text-on-surface-muted">
+            <p className="font-title text-title-lg italic text-wine/70">
               {SINGER_INFO.role}
             </p>
-            <p className="font-body text-body-lg text-on-surface max-w-prose text-pretty pt-gutter-xs">
+            <p className="font-body text-body-lg text-midnight/85 max-w-prose text-pretty pt-gutter-xs">
               {SINGER_INFO.bio}
             </p>
 
@@ -39,7 +39,7 @@ export function SingerSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${SINGER_INFO.name} on Instagram`}
-                className="text-on-surface hover:text-maroon transition-colors duration-state-change"
+                className="text-wine hover:text-rose transition-colors duration-state-change"
               >
                 <InstagramIcon />
               </a>
@@ -48,7 +48,7 @@ export function SingerSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${SINGER_INFO.name} on YouTube`}
-                className="text-on-surface hover:text-maroon transition-colors duration-state-change"
+                className="text-wine hover:text-rose transition-colors duration-state-change"
               >
                 <YouTubeIcon />
               </a>
@@ -57,7 +57,7 @@ export function SingerSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${SINGER_INFO.name} on Spotify`}
-                className="text-on-surface hover:text-maroon transition-colors duration-state-change"
+                className="text-wine hover:text-rose transition-colors duration-state-change"
               >
                 <SpotifyIcon />
               </a>

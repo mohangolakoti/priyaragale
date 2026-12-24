@@ -17,7 +17,7 @@ export default async function PaymentStatusPage({
   const orderId = params.order_id ?? "";
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="min-h-screen flex flex-col bg-ivory">
       <Header />
       <main className="flex-1 py-section px-5 sm:px-gutter-lg">
         <PaymentStatusClient orderId={orderId} />

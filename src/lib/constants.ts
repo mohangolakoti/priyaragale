@@ -38,7 +38,7 @@ export const TEAM_INFO = {
   headingLine1: "Team",
   headingLine2: "Priya Raagale",
   tagline: "Bringing music, people and passion together!",
-  groupPhoto: "/images/team_group.jpg",
+  groupPhoto: "/images/team_group.jpeg",
   groupPhotoAlt: "Team Priya Raagale organising committee group photo",
 } as const;
 
@@ -53,7 +53,7 @@ export const HOME_COPY = {
   primaryCta: "Register Now",
   singerSectionTitle: "Our Singer",
   teamSectionTitle: "Our Organising Team",
-  heroMicImage: "/images/hero_microphone.jpg",
+  heroMicImage: "/images/hero_microphone.png",
   heroMicAlt: "Vintage metallic gold condenser microphone under warm stage lights",
 } as const;
 
@@ -61,22 +61,22 @@ export const TEAM_MEMBERS = [
   {
     name: "Vishali Nalluri",
     initials: "VN",
-    photo: "/images/avatar_vishali.jpg",
+    photo: "/images/team_vishali.webp",
   },
   {
     name: "Kartheek Kinthada",
     initials: "KK",
-    photo: "/images/avatar_kartheek.jpg",
+    photo: "/images/team_kartheek.webp",
   },
   {
     name: "Narendra Adabala",
     initials: "NA",
-    photo: "/images/avatar_narendra.jpg",
+    photo: "/images/team_narendra.webp",
   },
   {
     name: "Niharika Yemmireddy",
     initials: "NY",
-    photo: "/images/avatar_niharika.jpg",
+    photo: "/images/team_niharika.webp",
   },
 ] as const;
 

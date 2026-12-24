@@ -143,15 +143,15 @@ export function RegistrationForm() {
             <section
               key={field.id}
               aria-label={`Attendee ${index + 1}`}
-              className="rounded-lg border border-gold/60 bg-surface-container/60 p-5 sm:p-gutter-lg flex flex-col gap-gutter-md"
+              className="rounded-lg border border-amber/60 bg-ivory-50 p-5 sm:p-gutter-lg flex flex-col gap-gutter-md"
             >
-              <div className="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div className="flex items-center justify-between border-b border-wine/20 pb-gutter-sm">
                 <div className="flex items-center gap-gutter-sm">
-                  <h2 className="font-headline text-title-lg text-maroon">
+                  <h2 className="font-headline text-title-lg text-wine">
                     Attendee {index + 1}
                   </h2>
                   {index === 0 && (
-                    <span className="font-body text-xs text-on-surface-muted bg-gold/15 border border-gold/40 rounded-full px-2.5 py-0.5">
+                    <span className="font-body text-xs font-semibold text-wine bg-terracotta/15 border border-terracotta/50 rounded-full px-2.5 py-0.5">
                       Buyer Contact
                     </span>
                   )}
@@ -161,7 +161,7 @@ export function RegistrationForm() {
                   <button
                     type="button"
                     onClick={() => remove(index)}
-                    className="font-body text-body-md font-semibold text-maroon hover:underline"
+                    className="font-body text-body-md font-semibold text-rose hover:underline"
                   >
                     Remove
                   </button>
@@ -173,7 +173,7 @@ export function RegistrationForm() {
                 <div className="md:col-span-6 flex flex-col gap-1">
                   <label
                     htmlFor={`name-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Full Name *
                   </label>
@@ -182,10 +182,10 @@ export function RegistrationForm() {
                     type="text"
                     placeholder="Enter full name"
                     {...register(`attendees.${index}.name`)}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   />
                   {rowErrors?.name && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.name.message}
                     </span>
                   )}
@@ -194,7 +194,7 @@ export function RegistrationForm() {
                 <div className="md:col-span-3 flex flex-col gap-1">
                   <label
                     htmlFor={`age-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Age *
                   </label>
@@ -207,10 +207,10 @@ export function RegistrationForm() {
                     {...register(`attendees.${index}.age`, {
                       valueAsNumber: true,
                     })}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 tabular-nums focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   />
                   {rowErrors?.age && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.age.message}
                     </span>
                   )}
@@ -219,14 +219,14 @@ export function RegistrationForm() {
                 <div className="md:col-span-3 flex flex-col gap-1">
                   <label
                     htmlFor={`gender-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Gender *
                   </label>
                   <select
                     id={`gender-${field.id}`}
                     {...register(`attendees.${index}.gender`)}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   >
                     <option value="">Select gender</option>
                     {GENDER_OPTIONS.map((g) => (
@@ -236,7 +236,7 @@ export function RegistrationForm() {
                     ))}
                   </select>
                   {rowErrors?.gender && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.gender.message}
                     </span>
                   )}
@@ -245,7 +245,7 @@ export function RegistrationForm() {
                 <div className="md:col-span-6 flex flex-col gap-1">
                   <label
                     htmlFor={`contact-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Contact Number *
                   </label>
@@ -254,10 +254,10 @@ export function RegistrationForm() {
                     type="tel"
                     placeholder="+91 98765 43210"
                     {...register(`attendees.${index}.contact`)}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 tabular-nums focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   />
                   {rowErrors?.contact && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.contact.message}
                     </span>
                   )}
@@ -266,7 +266,7 @@ export function RegistrationForm() {
                 <div className="md:col-span-6 flex flex-col gap-1">
                   <label
                     htmlFor={`email-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Email Address *
                   </label>
@@ -275,10 +275,10 @@ export function RegistrationForm() {
                     type="email"
                     placeholder="you@example.com"
                     {...register(`attendees.${index}.email`)}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   />
                   {rowErrors?.email && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.email.message}
                     </span>
                   )}
@@ -287,7 +287,7 @@ export function RegistrationForm() {
                 <div className="md:col-span-12 flex flex-col gap-1">
                   <label
                     htmlFor={`song-${field.id}`}
-                    className="font-body text-body-md font-semibold text-on-surface"
+                    className="font-body text-body-md font-semibold text-midnight/85"
                   >
                     Song Recommendation
                   </label>
@@ -296,10 +296,10 @@ export function RegistrationForm() {
                     type="text"
                     placeholder="Which melody would you love to hear?"
                     {...register(`attendees.${index}.song_request`)}
-                    className="w-full rounded border border-outline-variant bg-cream px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="w-full rounded border border-wine/25 bg-ivory-50 px-gutter-md py-2.5 font-body text-body-md text-midnight/85 focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber"
                   />
                   {rowErrors?.song_request && (
-                    <span className="text-xs text-error">
+                    <span className="text-xs text-rose">
                       {rowErrors.song_request.message}
                     </span>
                   )}
@@ -308,7 +308,7 @@ export function RegistrationForm() {
 
               {/* Ticket Tier Selector */}
               <div className="flex flex-col gap-2 pt-1">
-                <span className="font-body text-body-md font-semibold text-on-surface">
+                <span className="font-body text-body-md font-semibold text-midnight/85">
                   Select Ticket Tier *
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
@@ -326,26 +326,26 @@ export function RegistrationForm() {
                         }
                         className={`rounded-lg p-gutter-md flex flex-col items-center text-center gap-1 transition-colors duration-state-change ${
                           selected
-                            ? "border-2 border-gold bg-gold/20"
-                            : "border border-outline-variant bg-cream hover:border-gold"
+                            ? "border-2 border-amber bg-amber-soft"
+                            : "border border-wine/20 bg-ivory-50 hover:border-amber"
                         }`}
                       >
                         <span
-                          className={`font-body text-body-md text-on-surface ${
-                            selected ? "font-bold" : "font-semibold"
+                          className={`font-body text-body-md text-midnight/85 ${
+                            selected ? "font-bold text-rose" : "font-semibold"
                           }`}
                         >
                           {tier.label}
                         </span>
-                        <span className="font-headline text-title-lg text-maroon tabular-nums">
+                        <span className="font-headline text-title-lg text-wine tabular-nums">
                           {formatINR(tier.price)}
                         </span>
                         {tier.pairPrice !== undefined && (
-                          <span className="font-body text-[11px] font-semibold text-success leading-snug">
+                          <span className="font-body text-[11px] font-semibold text-green-600 leading-snug">
                             Any 2 for {formatINR(tier.pairPrice)}
                           </span>
                         )}
-                        <span className="font-body text-xs text-on-surface-muted leading-snug">
+                        <span className="font-body text-xs text-wine/70 leading-snug">
                           {tier.perk}
                         </span>
                       </button>
@@ -353,7 +353,7 @@ export function RegistrationForm() {
                   })}
                 </div>
                 {rowErrors?.tier && (
-                  <span className="text-xs text-error">
+                  <span className="text-xs text-rose">
                     {rowErrors.tier.message}
                   </span>
                 )}
@@ -369,13 +369,13 @@ export function RegistrationForm() {
           type="button"
           onClick={addAttendee}
           disabled={fields.length >= MAX_ATTENDEES_PER_ORDER}
-          className="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-transparent text-on-surface border border-gold px-gutter-lg py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold/15 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-transparent text-rose border border-rose px-gutter-lg py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-rose hover:text-ivory disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Add another attendee
         </button>
 
-        <span className="font-body text-body-md text-on-surface-muted">
+        <span className="font-body text-body-md text-wine/70">
           {fields.length} / {MAX_ATTENDEES_PER_ORDER} attendees
         </span>
       </div>
@@ -383,7 +383,7 @@ export function RegistrationForm() {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-error/40 bg-error/10 text-error px-gutter-md py-3 font-body text-body-md"
+          className="rounded-lg border border-red-200 bg-red-50 text-rose px-gutter-md py-3 font-body text-body-md"
         >
           {serverError}
         </div>
@@ -392,9 +392,9 @@ export function RegistrationForm() {
       {/* Order Summary */}
       <section
         aria-label="Order Summary"
-        className="rounded-lg border border-gold bg-surface-container p-5 sm:p-gutter-lg flex flex-col gap-gutter-md"
+        className="rounded-lg border border-amber bg-ivory-50 p-5 sm:p-gutter-lg flex flex-col gap-gutter-md"
       >
-        <h2 className="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-sm">
+        <h2 className="font-headline text-headline-md text-wine border-b border-wine/20 pb-gutter-sm">
           Order Summary
         </h2>
 
@@ -402,7 +402,7 @@ export function RegistrationForm() {
           {pricing.lines.map((line) => (
             <li
               key={line.tier}
-              className="flex items-center justify-between font-body text-body-md text-on-surface"
+              className="flex items-center justify-between font-body text-body-md text-midnight/85"
             >
               <span>
                 {line.tier} × {line.count}
@@ -415,11 +415,11 @@ export function RegistrationForm() {
         </ul>
 
         {pairNudges.length > 0 && (
-          <div className="rounded border border-success/30 bg-success/10 px-gutter-md py-2 flex flex-col gap-1">
+          <div className="rounded border border-terracotta/50 bg-terracotta/10 px-gutter-md py-2 flex flex-col gap-1">
             {pairNudges.map((nudge) => (
               <p
                 key={nudge.tier}
-                className="font-body text-xs font-semibold text-success"
+                className="font-body text-xs font-semibold text-wine"
               >
                 Add 1 more {nudge.tier} ticket and save {formatINR(nudge.savings)}
               </p>
@@ -427,36 +427,36 @@ export function RegistrationForm() {
           </div>
         )}
 
-        <div className="flex flex-col gap-2 border-t border-outline-variant pt-gutter-md font-body text-body-md">
-          <div className="flex items-center justify-between text-on-surface">
+        <div className="flex flex-col gap-2 border-t border-wine/20 pt-gutter-md font-body text-body-md">
+          <div className="flex items-center justify-between text-midnight/85">
             <span>Subtotal</span>
             <span className="tabular-nums">{formatINR(pricing.subtotal)}</span>
           </div>
 
           {pricing.discount > 0 && (
-            <div className="flex items-center justify-between text-success font-semibold">
+            <div className="flex items-center justify-between text-green-600 font-semibold">
               <span>Pair discount</span>
               <span className="tabular-nums">−{formatINR(pricing.discount)}</span>
             </div>
           )}
 
-          <div className="flex items-center justify-between text-on-surface-muted">
+          <div className="flex items-center justify-between text-rose">
             <span>Platform fee</span>
             <span className="tabular-nums">{formatINR(pricing.platformFee)}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
-          <span className="font-headline text-title-lg font-bold text-on-surface">
+        <div className="flex items-center justify-between border-t border-wine/20 pt-gutter-md">
+          <span className="font-headline text-title-lg font-bold text-wine">
             Total
           </span>
-          <span className="font-headline text-headline-md font-bold text-maroon tabular-nums">
+          <span className="font-headline text-headline-md font-bold text-wine tabular-nums">
             {formatINR(totalAmount)}
           </span>
         </div>
 
-        <div className="flex items-center justify-center gap-gutter-sm rounded bg-cream px-gutter-md py-2.5 border border-outline-variant text-on-surface-muted">
-          <ShieldCheck className="w-5 h-5 text-maroon" aria-hidden="true" />
+        <div className="flex items-center justify-center gap-gutter-sm rounded bg-ivory px-gutter-md py-2.5 border border-wine/20 text-wine/70">
+          <ShieldCheck className="w-5 h-5 text-amber" aria-hidden="true" />
           <span className="font-body text-body-md">
             Secured by Cashfree • UPI and cards accepted
           </span>
@@ -465,7 +465,7 @@ export function RegistrationForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-maroon text-cream border border-maroon px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-maroon-dark shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-rose text-ivory border border-rose px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-wine shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {isSubmitting && (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -473,7 +473,7 @@ export function RegistrationForm() {
           {isSubmitting ? "Processing..." : `Pay ${formatINR(totalAmount)}`}
         </button>
 
-        <p className="font-body text-xs text-on-surface-muted text-center">
+        <p className="font-body text-xs text-wine/70 text-center">
           All ticket PDFs will be emailed to Attendee 1 after payment confirmation.
         </p>
       </section>

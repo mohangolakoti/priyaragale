@@ -4,21 +4,21 @@ import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="min-h-screen flex flex-col bg-ivory">
       <Header />
       <main className="flex-1 flex flex-col items-center justify-center px-5 py-20 text-center gap-4">
-        <span className="font-label text-label-sm text-maroon uppercase tracking-widest">
+        <span className="font-label text-label-sm text-rose uppercase tracking-widest">
           404 • Not Found
         </span>
-        <h1 className="font-headline text-headline-lg text-on-surface">
+        <h1 className="font-headline text-headline-lg text-wine">
           We couldn&apos;t find that page
         </h1>
-        <p className="font-body text-body-lg text-on-surface-muted max-w-md">
+        <p className="font-body text-body-lg text-wine/70 max-w-md">
           The ticket or page you are looking for doesn&apos;t exist or may have moved.
         </p>
         <Link
           href="/"
-          className="mt-2 rounded-full bg-gold text-on-secondary border border-gold-light px-8 py-3 font-label text-label-lg hover:bg-gold-light transition-colors"
+          className="mt-2 rounded-full bg-rose text-ivory border border-rose px-8 py-3 font-label text-label-lg hover:bg-wine transition-colors"
         >
           Back to Home
         </Link>

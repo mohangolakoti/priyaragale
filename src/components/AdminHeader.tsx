@@ -20,13 +20,13 @@ export function AdminHeader({ active, subtitle = "Admin Portal" }: AdminHeaderPr
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-maroon-dark border-b border-gold/50 text-cream">
+    <header className="sticky top-0 z-50 bg-hero-gradient border-b border-amber/50 text-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-3 flex items-center justify-between gap-4">
         <div className="flex flex-col leading-none">
-          <span className="font-telugu text-title-lg text-gold-light">
+          <span className="font-telugu text-title-lg text-amber">
             {EVENT_INFO.titleTelugu}
           </span>
-          <span className="font-label text-[10px] tracking-[2.4px] text-gold-pale/80 uppercase mt-1">
+          <span className="font-label text-[10px] tracking-[2.4px] text-ivory/75 uppercase mt-1">
             {subtitle}
           </span>
         </div>
@@ -34,7 +34,7 @@ export function AdminHeader({ active, subtitle = "Admin Portal" }: AdminHeaderPr
         <nav aria-label="Admin Navigation" className="flex items-center gap-2 sm:gap-4">
           <Link
             href="/"
-            className="hidden md:inline font-body text-body-md text-cream hover:text-gold-light transition-colors"
+            className="hidden md:inline font-body text-body-md text-ivory hover:text-amber transition-colors"
           >
             Event Home
           </Link>
@@ -42,7 +42,7 @@ export function AdminHeader({ active, subtitle = "Admin Portal" }: AdminHeaderPr
           {active === "dashboard" ? (
             <Link
               href="/admin/scan"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold px-4 py-1.5 text-cream text-body-md font-semibold hover:bg-gold hover:text-on-secondary transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber px-4 py-1.5 text-ivory text-body-md font-semibold hover:bg-amber hover:text-midnight transition-colors"
             >
               <QrCode className="w-4 h-4" aria-hidden="true" />
               <span>QR Scanner</span>
@@ -50,7 +50,7 @@ export function AdminHeader({ active, subtitle = "Admin Portal" }: AdminHeaderPr
           ) : (
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold px-4 py-1.5 text-cream text-body-md font-semibold hover:bg-gold hover:text-on-secondary transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber px-4 py-1.5 text-ivory text-body-md font-semibold hover:bg-amber hover:text-midnight transition-colors"
             >
               <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
               <span>Dashboard</span>
@@ -61,7 +61,7 @@ export function AdminHeader({ active, subtitle = "Admin Portal" }: AdminHeaderPr
             type="button"
             onClick={handleLogout}
             aria-label="Sign out"
-            className="inline-flex items-center gap-1 rounded-full border border-gold/40 px-3 py-1.5 text-gold-pale text-body-md hover:border-gold hover:text-cream transition-colors"
+            className="inline-flex items-center gap-1 rounded-full border border-amber/40 px-3 py-1.5 text-ivory/75 text-body-md hover:border-amber hover:text-ivory transition-colors"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Sign out</span>

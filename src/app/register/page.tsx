@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-maroon via-maroon to-maroon-dark text-cream">
+    <div className="min-h-screen flex flex-col bg-page-gradient text-ivory">
       <Header currentPath="/register" />
 
       <div className="relative flex-1 overflow-hidden">
@@ -25,12 +25,12 @@ export default function RegisterPage() {
         </div>
 
         <main className="relative z-10 py-gutter-xl px-4 sm:px-gutter-lg flex justify-center items-start">
-          <div className="w-full max-w-4xl bg-cream text-on-surface rounded-xl border border-gold shadow-2xl p-5 sm:p-gutter-xl flex flex-col gap-gutter-xl">
-            <div className="text-center flex flex-col items-center gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
-              <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">
+          <div className="w-full max-w-4xl bg-ivory text-midnight/85 rounded-xl border border-amber shadow-2xl p-5 sm:p-gutter-xl flex flex-col gap-gutter-xl">
+            <div className="text-center flex flex-col items-center gap-gutter-xs border-b border-wine/20 pb-gutter-lg">
+              <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-wine">
                 ♫ Register for the Jamming Session
               </h1>
-              <p className="font-body text-body-lg text-on-surface-muted">
+              <p className="font-body text-body-lg text-wine/70">
                 Let&apos;s be a part of this musical journey!
               </p>
             </div>
