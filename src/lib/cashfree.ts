@@ -40,6 +40,11 @@ export interface CashfreeOrderStatus {
   orderAmount: number;
 }
 
+export interface CashfreeOrderPayments {
+  hasSuccessfulPayment: boolean;
+  allAttemptsFailed: boolean;
+}
+
 function normalizeCashfreePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
   return digits.length >= 10 ? digits.slice(-10) : digits;
@@ -156,6 +161,79 @@ export async function getCashfreeOrderStatus(
   return {
     orderStatus: data.order_status.toUpperCase(),
     orderAmount,
+  };
+}
+
+/**
+ * Fetches payment attempts so failed attempts can be distinguished from an
+ * order that is still active and awaiting a payment.
+ */
+export async function getCashfreeOrderPayments(
+  orderId: string
+): Promise<CashfreeOrderPayments> {
+  const { baseUrl, appId, secretKey, apiVersion } = getCashfreeConfig();
+
+  if (!appId || !secretKey) {
+    throw new Error("Cashfree credentials are not configured.");
+  }
+
+  const response = await fetch(
+    `${baseUrl}/orders/${encodeURIComponent(orderId)}/payments`,
+    {
+      method: "GET",
+      headers: {
+        "x-api-version": apiVersion,
+        "x-client-id": appId,
+        "x-client-secret": secretKey,
+      },
+      cache: "no-store",
+    }
+  );
+  const data = (await response.json()) as unknown;
+
+  if (!response.ok) {
+    const body = data as { message?: unknown } | null;
+    throw new Error(
+      typeof body?.message === "string"
+        ? body.message
+        : `Cashfree payment lookup failed (HTTP ${response.status})`
+    );
+  }
+
+  if (!Array.isArray(data)) {
+    throw new Error("Cashfree returned an invalid payment list response.");
+  }
+
+  const failureStatuses = new Set([
+    "FAILED",
+    "USER_DROPPED",
+    "VOID",
+    "CANCELLED",
+    "EXPIRED",
+  ]);
+  const attempts = data.map((item) => {
+    if (!item || typeof item !== "object") {
+      return "UNKNOWN";
+    }
+
+    const payment = item as Record<string, unknown>;
+    const paymentMethod =
+      payment.payment_method && typeof payment.payment_method === "object"
+        ? (payment.payment_method as Record<string, unknown>)
+        : {};
+    const status = payment.payment_status ?? paymentMethod.payment_status;
+
+    return typeof status === "string" ? status.toUpperCase() : "UNKNOWN";
+  });
+
+  return {
+    hasSuccessfulPayment: attempts.includes("SUCCESS"),
+    allAttemptsFailed:
+      attempts.length > 0 &&
+      attempts.some((status) => failureStatuses.has(status)) &&
+      attempts.every(
+        (status) => failureStatuses.has(status) || status === "NOT_ATTEMPTED"
+      ),
   };
 }
 

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { generateQrDataUrl, getTicketQrUrl } from "@/lib/tickets";
-import { getCashfreeOrderStatus } from "@/lib/cashfree";
+import {
+  getCashfreeOrderPayments,
+  getCashfreeOrderStatus,
+} from "@/lib/cashfree";
 import { fulfillPaidOrder } from "@/lib/fulfillment";
 import type { OrderRow, TicketRow } from "@/types/database";
 
@@ -63,6 +66,36 @@ export async function GET(
 
           fulfillmentAttempted = true;
           await fulfillPaidOrder(order.id, null);
+        } else if (
+          ["EXPIRED", "TERMINATED"].includes(cashfreeOrder.orderStatus)
+        ) {
+          const { error: failErr } = await supabase
+            .from("orders")
+            .update({ status: "failed" })
+            .eq("id", order.id)
+            .eq("status", "pending");
+
+          if (failErr) {
+            throw new Error(`Failed to update order status: ${failErr.message}`);
+          }
+        } else if (cashfreeOrder.orderStatus === "ACTIVE") {
+          const payments = await getCashfreeOrderPayments(
+            order.cashfree_order_id
+          );
+
+          if (payments.allAttemptsFailed && !payments.hasSuccessfulPayment) {
+            const { error: failErr } = await supabase
+              .from("orders")
+              .update({ status: "failed" })
+              .eq("id", order.id)
+              .eq("status", "pending");
+
+            if (failErr) {
+              throw new Error(
+                `Failed to update order status: ${failErr.message}`
+              );
+            }
+          }
         }
       } catch (err) {
         // Keep returning the stored state; the client will retry this check.

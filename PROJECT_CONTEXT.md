@@ -69,7 +69,7 @@
 
 ### API Routes
 - `POST /api/orders` — Validates attendees (Zod), prices server-side, creates pending order & tickets, persists `cashfree_order_id`, creates Cashfree session
-- `GET /api/orders/[id]/status` — Looks up by UUID or `cashfree_order_id`; reconciles pending orders against Cashfree and reveals tickets/QRs only when `status === 'paid'`
+- `GET /api/orders/[id]/status` — Looks up by UUID or `cashfree_order_id`; reconciles pending orders against Cashfree payment/order statuses and reveals tickets/QRs only when `status === 'paid'`
 - `POST /api/cashfree/webhook` — Verifies HMAC-SHA256 signature & timestamp skew, checks amount, calls `fulfillPaidOrder()` (idempotent/retryable) or marks `failed`
 - `POST /api/webhooks/cashfree` — Re-export alias of `/api/cashfree/webhook`
 - `GET /api/tickets/[token]/pdf` — Serves stored ticket PDF or regenerates on the fly (403 while `pending`)
