@@ -180,7 +180,7 @@ export default async function TicketPassPage({
               )}
 
               <a
-                href={SOCIAL_LINKS.whatsapp}
+                href={SOCIAL_LINKS.whatsappGroup}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full bg-transparent text-rose border border-rose px-gutter-xl py-3 font-label text-label-lg hover:bg-rose hover:text-ivory transition-colors"

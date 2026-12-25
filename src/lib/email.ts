@@ -108,7 +108,7 @@ export async function sendOrderTicketsEmail(
         </div>
 
         <div style="text-align:center;margin-top:16px;">
-          <a href="${escapeHtml(SOCIAL_LINKS.whatsapp)}" style="display:inline-block;margin:4px 6px;padding:10px 18px;border:1px solid #8E182A;color:#8E182A;text-decoration:none;border-radius:999px;font-size:13px;font-weight:bold;">Join WhatsApp Group</a>
+          <a href="${escapeHtml(SOCIAL_LINKS.whatsappGroup)}" style="display:inline-block;margin:4px 6px;padding:10px 18px;border:1px solid #8E182A;color:#8E182A;text-decoration:none;border-radius:999px;font-size:13px;font-weight:bold;">Join WhatsApp Group</a>
           <a href="${escapeHtml(SOCIAL_LINKS.instagram)}" style="display:inline-block;margin:4px 6px;padding:10px 18px;border:1px solid #8E182A;color:#8E182A;text-decoration:none;border-radius:999px;font-size:13px;font-weight:bold;">Follow on Instagram</a>
         </div>
       </div>

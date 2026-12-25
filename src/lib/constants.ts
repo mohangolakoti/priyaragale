@@ -15,6 +15,7 @@ export const EVENT_INFO = {
 
 export const SOCIAL_LINKS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://chat.whatsapp.com/",
+  whatsappGroup: process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://chat.whatsapp.com/",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/",
   singerInstagram: process.env.NEXT_PUBLIC_SINGER_INSTAGRAM_URL || "https://instagram.com/",
   email : process.env.NEXT_PUBLIC_EMAIL_URL || "mailto:priyaraagaalee@gmail.com",
