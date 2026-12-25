@@ -2,12 +2,29 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { EdisonBulbs } from "@/components/EdisonBulbs";
 import { RegistrationForm } from "@/components/RegistrationForm";
+import type { TicketTier } from "@/types/database";
 
 export const metadata = {
   title: "Register — Priya Raagale",
 };
 
-export default function RegisterPage() {
+const TIER_PARAM_MAP: Record<string, TicketTier> = {
+  standard: "Standard",
+  premium: "Premium",
+  vip: "VIP",
+};
+
+interface RegisterPageProps {
+  searchParams?: Promise<{ tier?: string | string[] }>;
+}
+
+export default async function RegisterPage({ searchParams }: RegisterPageProps) {
+  const params = searchParams ? await searchParams : undefined;
+  const rawTier = Array.isArray(params?.tier) ? params?.tier[0] : params?.tier;
+  const initialTier = rawTier
+    ? TIER_PARAM_MAP[rawTier.toLowerCase()]
+    : undefined;
+
   return (
     <div className="min-h-screen flex flex-col bg-page-gradient text-ivory">
       <Header currentPath="/register" />
@@ -35,7 +52,7 @@ export default function RegisterPage() {
               </p>
             </div>
 
-            <RegistrationForm />
+            <RegistrationForm initialTier={initialTier} />
           </div>
         </main>
       </div>

@@ -51,7 +51,7 @@
 
 ## Environment Variables (`.env.example`)
 > Note: `.env.local` is **not** present in the repo.
-- Public/App: `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_WHATSAPP_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_SPOTIFY_URL`, `NEXT_PUBLIC_EVENT_VENUE`, `NEXT_PUBLIC_EVENT_TIMING`
+- Public/App: `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_WHATSAPP_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_EMAIL_URL`, `NEXT_PUBLIC_SPOTIFY_URL`, `NEXT_PUBLIC_EVENT_VENUE`, `NEXT_PUBLIC_EVENT_TIMING`
 - Supabase: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL`, `SUPABASE_TICKETS_BUCKET`
 - Cashfree: `CASHFREE_ENV`, `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_WEBHOOK_SECRET`, `CASHFREE_API_VERSION`
 - Resend: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
@@ -124,6 +124,39 @@
   - [ ] Create `.env.local`, apply `001_init.sql`, add `public.admins` row, optionally add `public/fonts/NotoSerifTelugu-Bold.ttf`
   - [ ] Run `npm install && npm run build` and live Cashfree sandbox E2E test in an online environment
   - [ ] Deploy & configure production env vars and Cashfree webhook URL
+
+## Landing Redesign — Stitch Project `13953019234349251612`
+
+### Stitch Screen → Section Map
+| Section | Desktop Screen | Mobile Screen | Notes |
+| --- | --- | --- | --- |
+| Header | `Priya Raagale Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagale Hero (Mobile)` (`node_590252725609852998`) | Sticky header inside Hero screens |
+| Hero | `Priya Raagale Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagale Hero (Mobile)` (`node_590252725609852998`) | Uses `/images/hero-logo.webp` + live countdown to 16 Jan 2027 |
+| Singer | `Priya Raagale Singer (Desktop)` (`node_12748180970364363802`) | `Priya Raagale Singer (Mobile)` (`node_8805212543319458655`) | Standalone screen |
+| Tickets | `Priya Raagale Tickets (Desktop)` (`node_7424730878210252493`) | `Priya Raagale Tickets (Mobile)` (`node_6156822107642450798`) | Standalone screen |
+| Team | `Priya Raagale Organising Team (Desktop)` (`node_14767058635646968839`) | `Priya Raagale Organising Team (Mobile)` (`node_17780311705975568609`) | Standalone screen |
+| Sponsors | `Priya Raagale Sponsors (Desktop)` (`node_17053134289169445425`) | `Priya Raagale Sponsors (Mobile)` (`node_4766169672104107937`) | Standalone screen |
+| Venue | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Top section of Venue & Footer screen |
+| Final CTA | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Included as banner inside Venue & Footer screen |
+| Footer | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Bottom section of Venue & Footer screen |
+
+> Note: Screenshots in Stitch MCP returned `{}` (empty); screen HTML files were downloaded directly as the source of truth. Every section has a matching Desktop + Mobile design.
+
+### Progress Checklist
+- [x] **Step 1:** List & map all Stitch screens to sections + create checklist notes
+- [x] **Step 2:** Shared pieces (`SectionHeader`, `GlassCard`, `PillButton`, `ScrollReveal`, `MusicStaffDivider`, `MarqueeBanner`)
+- [x] **Step 3:** Header + Hero (with `/images/hero-logo.webp`, live countdown to 16 Jan 2027, sticky blurred wine header, mobile menu)
+- [x] **Step 4:** Singer section (`SingerSection.tsx`, using `/images/singer.webp`)
+- [x] **Step 5:** Tickets section (`TicketsSection.tsx`, prices/fee from `src/lib/config.ts`, `/register?tier=` preselection wired)
+- [x] **Step 6:** Team section (`TeamSection.tsx` + `TeamMemberCards.tsx`, using `/images/team.webp`, `vishali.webp`, `kartheek.webp`, `Narendra.webp`, `niharika.webp`; TODO: replace placeholder `"Organiser"` roles in `src/config/team.ts`)
+- [x] **Step 7:** Sponsors section (`SponsorsSection.tsx` + `src/config/sponsors.ts`, added `Delizoo.webp` and `reelsoul.webp` under `partner`)
+- [x] **Step 8:** Venue + Final CTA + Footer sections (`VenueSection.tsx`, `VenueMapCard.tsx`, `Footer.tsx`, `src/config/venue.ts`, removed old `RegisterCTA.tsx` and unused `YouTubeIcon`/`SpotifyIcon`)
+
+### Pending Placeholders to Replace
+- **Team member roles** (`src/config/team.ts`): all 4 members currently use `"Organiser"`.
+- **Sponsor names, tiers & URLs** (`src/config/sponsors.ts`): `Delizoo.webp` and `reelsoul.webp` are currently under `partner` with no URL.
+- **Venue details** (`src/config/venue.ts`): venue name (`"Venue Name Placeholder"`), address, `mapEmbedUrl`, `directionsUrl`, and day-wise `schedule` (event is 15–17 Jan 2027; currently defaulted to `16 Jan 2027`, `6:00 PM Onwards`).
+- **Footer contact env vars** (`src/config/content.ts`): `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_WHATSAPP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`.
 
 ## Original Master Context (Paste Here If Needed)
 *(Not provided in the resume message — paste any additional requirements, prompt numbering, or deployment notes here.)*

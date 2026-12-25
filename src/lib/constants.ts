@@ -2,11 +2,11 @@ export const EVENT_INFO = {
   titleTelugu: "ప్రియ రాగాలే",
   name: "Priya Raagale",
   subtitle: "A Jamming Session",
-  fullTitle: "Priya Raagale – A Jamming Session",
+  fullTitle: "Priya Raagale - A Jamming Session",
   tagline: "Sing • Connect • Feel",
   description:
     "A musical evening filled with timeless melodies, good vibes and togetherness.",
-  dates: "15 – 17 Jan 2027",
+  dates: "16 Jan 2027",
   location: process.env.NEXT_PUBLIC_EVENT_VENUE || "Kakinada",
   timing: process.env.NEXT_PUBLIC_EVENT_TIMING || "Gates open 5:30 PM",
   footerLine: "Together. Through Music.",
@@ -16,7 +16,8 @@ export const EVENT_INFO = {
 export const SOCIAL_LINKS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://chat.whatsapp.com/",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/",
-  youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/",
+  singerInstagram: process.env.NEXT_PUBLIC_SINGER_INSTAGRAM_URL || "https://instagram.com/",
+  email : process.env.NEXT_PUBLIC_EMAIL_URL || "mailto:priyaraagaalee@gmail.com",
   spotify: process.env.NEXT_PUBLIC_SPOTIFY_URL || "https://open.spotify.com/",
 } as const;
 

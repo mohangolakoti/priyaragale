@@ -29,7 +29,11 @@ const DEFAULT_ATTENDEE: CreateOrderInput["attendees"][number] = {
   tier: "Standard",
 };
 
-export function RegistrationForm() {
+interface RegistrationFormProps {
+  initialTier?: TicketTier;
+}
+
+export function RegistrationForm({ initialTier }: RegistrationFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -45,6 +49,7 @@ export function RegistrationForm() {
       attendees: [
         {
           ...DEFAULT_ATTENDEE,
+          tier: initialTier ?? DEFAULT_ATTENDEE.tier,
           age: "" as unknown as number,
           gender: "" as unknown as CreateOrderInput["attendees"][number]["gender"],
         },

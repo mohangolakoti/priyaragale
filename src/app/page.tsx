@@ -1,8 +1,10 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { SingerSection } from "@/components/SingerSection";
+import { TicketsSection } from "@/components/TicketsSection";
 import { TeamSection } from "@/components/TeamSection";
-import { RegisterCTA } from "@/components/RegisterCTA";
+import { SponsorsSection } from "@/components/SponsorsSection";
+import { VenueSection } from "@/components/VenueSection";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -12,8 +14,10 @@ export default function HomePage() {
       <main id="top" className="flex-1">
         <Hero />
         <SingerSection />
+        <TicketsSection />
         <TeamSection />
-        <RegisterCTA />
+        <SponsorsSection />
+        <VenueSection />
       </main>
       <Footer />
     </div>

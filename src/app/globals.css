@@ -50,6 +50,133 @@
   );
 }
 
+/* Outlined amber display accent matching Stitch design */
+.text-outline-amber {
+  -webkit-text-stroke: 1.5px var(--color-amber);
+  color: transparent;
+}
+
+.text-outline-rose {
+  -webkit-text-stroke: 1.5px var(--color-rose);
+  color: transparent;
+}
+
+.text-outline-ivory {
+  -webkit-text-stroke: 1.25px var(--color-ivory);
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  .text-outline-ivory {
+    -webkit-text-stroke: 1.5px var(--color-ivory);
+  }
+}
+
+.shadow-wine {
+  box-shadow: 0 16px 36px -10px rgb(var(--color-wine-rgb) / 0.16);
+}
+
+.shadow-wine-lg {
+  box-shadow: 0 24px 48px -12px rgb(var(--color-wine-rgb) / 0.28);
+}
+
+.pin-glow {
+  box-shadow: 0 0 24px 4px rgb(var(--color-amber-rgb) / 0.45);
+}
+
+.map-dark-filter {
+  filter: invert(90%) hue-rotate(180deg) brightness(0.85) contrast(1.05)
+    saturate(0.6);
+}
+
+.singer-tint {
+  mix-blend-mode: lighten;
+  filter: sepia(0.22) saturate(0.92) hue-rotate(-10deg)
+    drop-shadow(0 0 26px rgb(var(--color-amber-rgb) / 0.45));
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 82% at 50% 60%,
+    #000 58%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 82% at 50% 60%,
+    #000 58%,
+    transparent 98%
+  );
+}
+
+.watermark-voice {
+  -webkit-text-stroke: 1.5px var(--color-amber);
+  color: transparent;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+.note-orbit-1 {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.note-orbit-2 {
+  animation: floatSlow 6.5s ease-in-out 0.8s infinite;
+}
+
+.note-orbit-3 {
+  animation: floatSlow 5.8s ease-in-out 1.6s infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .note-orbit-1,
+  .note-orbit-2,
+  .note-orbit-3,
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  will-change: transform;
+}
+
 @media print {
   header,
   footer,

@@ -1,120 +1,165 @@
 import Image from "next/image";
-import { CalendarDays, MapPin } from "lucide-react";
-import { EVENT_INFO, HOME_COPY } from "@/lib/config";
-import { EdisonBulbs } from "@/components/EdisonBulbs";
-import { GoldButton } from "@/components/GoldButton";
-import { MusicStaffDivider } from "@/components/MusicStaffDivider";
+import Link from "next/link";
+import {
+  Calendar,
+  ChevronDown,
+  Clock,
+  MapPin,
+  Music,
+} from "lucide-react";
+import { HERO_CONTENT } from "@/config/content";
+import { Countdown } from "@/components/Countdown";
+import { PillButton } from "@/components/PillButton";
+
+function InfoIcon({ type }: { type: "calendar" | "location" | "clock" }) {
+  switch (type) {
+    case "calendar":
+      return <Calendar className="w-[18px] h-[18px] text-amber shrink-0" aria-hidden="true" />;
+    case "location":
+      return <MapPin className="w-[18px] h-[18px] text-amber shrink-0" aria-hidden="true" />;
+    case "clock":
+      return <Clock className="w-[18px] h-[18px] text-amber shrink-0" aria-hidden="true" />;
+  }
+}
 
 export function Hero() {
   return (
     <section
-      id="about"
-      className="relative overflow-hidden bg-hero-gradient text-ivory pt-gutter-xl pb-section"
+      id="hero"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b lg:bg-gradient-to-br from-midnight via-midnight to-wine text-ivory pt-24 md:pt-28"
     >
-      {/* Warm stage radial lighting */}
+      {/* Subtle warm ambient bokeh bulbs & spotlight */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-24 -left-24 w-72 h-72 md:w-96 md:h-96 rounded-full bg-wine/60 blur-3xl" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-auto lg:top-1/4 lg:right-12 w-64 h-64 md:w-72 md:h-72 rounded-full bg-amber/15 blur-3xl" />
+        <div className="absolute bottom-24 -left-16 lg:left-1/3 w-48 h-48 rounded-full bg-terracotta/15 blur-3xl" />
+        <div className="absolute top-16 right-4 lg:right-1/3 w-10 h-10 md:w-12 md:h-12 rounded-full bg-amber/20 blur-xl" />
+        <div className="hidden md:block absolute bottom-1/3 right-20 w-16 h-16 rounded-full bg-amber/15 blur-2xl" />
+      </div>
+
+      {/* Main Hero Content */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,rgb(var(--color-amber-rgb)_/_0.22),transparent_55%)]"
-      />
+        id="about"
+        className="relative z-10 flex-1 flex items-center"
+      >
+        <div className="w-full max-w-7xl mx-auto px-5 md:px-10 lg:px-20 py-gutter-md lg:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg lg:gap-gutter-xl">
+          {/* Logo Visual: top on mobile, right on desktop */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center my-gutter-xs lg:my-0">
+            <div className="relative flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-amber/25 blur-2xl lg:blur-3xl scale-110"
+              />
 
-      {/* Soft bokeh bulbs */}
-      <div aria-hidden="true" className="bokeh-orb w-24 h-24 top-12 left-8 opacity-40" />
-      <div aria-hidden="true" className="bokeh-orb w-16 h-16 top-40 left-[42%] opacity-50" />
-      <div aria-hidden="true" className="bokeh-orb w-28 h-28 bottom-28 right-[38%] opacity-35" />
-      <div aria-hidden="true" className="bokeh-orb w-20 h-20 top-24 right-10 opacity-45" />
+              <Music
+                aria-hidden="true"
+                className="note-orbit-1 absolute -top-2 left-2 lg:-top-4 lg:left-6 w-5 h-5 lg:w-7 lg:h-7 text-amber"
+              />
+              <Music
+                aria-hidden="true"
+                className="note-orbit-2 absolute top-1/3 -right-4 lg:-right-6 w-5 h-5 lg:w-6 lg:h-6 text-amber"
+              />
+              <Music
+                aria-hidden="true"
+                className="note-orbit-3 absolute -bottom-2 left-6 lg:-bottom-3 lg:left-12 w-4 h-4 lg:w-6 lg:h-6 text-amber"
+              />
 
-      {/* Hanging Edison Bulbs */}
-      <EdisonBulbs className="absolute top-0 right-12 hidden md:flex" />
-
-      {/* Floating amber music notes */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-w-6xl mx-auto">
-        <svg
-          className="absolute top-14 left-1/2 w-6 h-6 text-amber/75"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-        </svg>
-        <svg
-          className="absolute bottom-28 left-1/3 w-5 h-5 text-amber/60"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-        </svg>
-        <svg
-          className="absolute top-36 right-1/3 w-7 h-7 text-amber/50"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M9 17H5c-1.1 0-2-.9-2-2s.9-2 2-2h2V5l11-2v11c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2h.5V6.2L9 7.6V17z" />
-        </svg>
-      </div>
-
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-gutter-lg pt-gutter-lg pb-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
-        {/* Hero Left Copy */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-md z-10">
-          <h1 className="font-telugu text-display-lg-mobile sm:text-display-lg text-amber drop-shadow-sm">
-            {EVENT_INFO.titleTelugu}
-          </h1>
-
-          <p className="font-script text-script-lg-mobile sm:text-script-lg text-ivory -mt-gutter-sm">
-            {EVENT_INFO.subtitle}
-          </p>
-
-          <div className="flex items-center gap-gutter-md w-full max-w-md justify-center lg:justify-start my-gutter-xs">
-            <span className="h-px flex-1 bg-amber/60" />
-            <span className="font-label text-label-sm text-ivory/75 uppercase whitespace-nowrap">
-              {EVENT_INFO.tagline}
-            </span>
-            <span className="h-px flex-1 bg-amber/60" />
-          </div>
-
-          <p className="font-body text-body-lg text-ivory max-w-lg text-pretty">
-            {EVENT_INFO.description}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-gutter-lg text-ivory/75 pt-gutter-xs">
-            <div className="flex items-center gap-gutter-sm">
-              <CalendarDays className="w-5 h-5 text-amber" aria-hidden="true" />
-              <span className="font-body text-body-md font-semibold">
-                {EVENT_INFO.dates}
-              </span>
-            </div>
-            <span aria-hidden="true" className="text-amber/60">
-              |
-            </span>
-            <div className="flex items-center gap-gutter-sm">
-              <MapPin className="w-5 h-5 text-amber" aria-hidden="true" />
-              <span className="font-body text-body-md font-semibold">
-                {EVENT_INFO.location}
-              </span>
+              {/* Thin Double Amber Ring */}
+              <div className="relative rounded-full border border-amber/40 p-2 lg:p-3">
+                <div className="rounded-full border border-amber/80 p-1 lg:p-1.5 bg-midnight">
+                  <div className="relative w-44 h-44 sm:w-60 sm:h-60 lg:w-80 lg:h-80 rounded-full overflow-hidden bg-midnight">
+                    <Image
+                      src={HERO_CONTENT.logoSrc}
+                      alt={HERO_CONTENT.logoAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 176px, (max-width: 1024px) 240px, 320px"
+                      className="object-cover scale-[1.14]"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="pt-gutter-md">
-            <GoldButton href="/register" className="shadow-lg">
-              {HOME_COPY.primaryCta}
-            </GoldButton>
-          </div>
-        </div>
+          {/* Copy, Info Glass Strip & Actions: below logo on mobile, left on desktop */}
+          <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-md lg:gap-gutter-lg">
+            <span className="inline-flex items-center rounded-full bg-ivory/[0.08] backdrop-blur-md border border-amber/30 px-4 py-1 lg:py-1.5 font-label text-label-sm uppercase text-amber">
+              {HERO_CONTENT.eyebrow}
+            </span>
 
-        {/* Hero Right Visual: Transparent Gold Vintage Microphone */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
-          <div className="relative w-64 sm:w-80 lg:w-96 aspect-[3/4]">
-            <Image
-              src={HOME_COPY.heroMicImage}
-              alt={HOME_COPY.heroMicAlt}
-              fill
-              priority
-              sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 384px"
-              className="object-contain object-center drop-shadow-[0_18px_36px_rgba(13,4,7,0.65)]"
-            />
+            <h1 className="font-display text-[36px] leading-[42px] sm:text-[52px] sm:leading-[58px] lg:text-[72px] lg:leading-[76px] tracking-[-0.5px] lg:tracking-[-1.5px] font-bold text-ivory text-balance">
+              {HERO_CONTENT.headingLine1}
+              <br />
+              <span className="text-outline-amber">
+                {HERO_CONTENT.headingAccent}
+              </span>
+            </h1>
+
+            <p className="font-body text-body-md lg:text-body-lg text-ivory/75 max-w-prose text-pretty">
+              {HERO_CONTENT.description}
+            </p>
+
+            {/* Info Glass Strip: stacked card on mobile, inline pill on desktop */}
+            <div className="w-full lg:w-auto rounded-lg lg:rounded-full bg-ivory/[0.08] backdrop-blur-md border border-amber/30 px-4 lg:px-6 py-2 lg:py-3 flex flex-col lg:flex-row lg:items-center divide-y divide-amber/20 lg:divide-y-0 lg:gap-gutter-lg">
+              {HERO_CONTENT.infoItems.map((item, idx) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-gutter-sm py-2 lg:py-0"
+                >
+                  {idx > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden lg:inline-block w-px h-4 bg-amber/30 mr-gutter-sm"
+                    />
+                  )}
+                  <InfoIcon type={item.icon} />
+                  <span className="font-label text-label-lg text-ivory">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="w-full lg:w-auto flex flex-col lg:flex-row items-stretch lg:items-center gap-gutter-sm lg:gap-gutter-md pt-gutter-xs">
+              <PillButton
+                href={HERO_CONTENT.primaryCta.href}
+                variant="primary"
+                size="lg"
+                className="w-full lg:w-auto"
+              >
+                {HERO_CONTENT.primaryCta.label}
+              </PillButton>
+
+              <PillButton
+                href={HERO_CONTENT.secondaryCta.href}
+                variant="secondary"
+                size="lg"
+                className="w-full lg:w-auto"
+              >
+                {HERO_CONTENT.secondaryCta.label}
+              </PillButton>
+            </div>
           </div>
         </div>
       </div>
 
-      <MusicStaffDivider />
+      {/* Bottom Countdown Row & Scroll Cue */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 md:px-10 lg:px-20 pb-gutter-lg lg:pb-gutter-xl pt-gutter-md flex flex-col items-center gap-gutter-md lg:gap-gutter-lg">
+        <Countdown />
+
+        <Link
+          href="#singer"
+          aria-label="Scroll down to explore"
+          className="inline-flex flex-col items-center gap-1 text-ivory/70 hover:text-amber transition-colors duration-state-change"
+        >
+          <span className="font-label text-label-sm uppercase">
+            {HERO_CONTENT.scrollLabel}
+          </span>
+          <ChevronDown className="w-5 h-5" aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }
