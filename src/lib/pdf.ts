@@ -1,29 +1,14 @@
 import fs from "fs";
 import path from "path";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import fontkit from "@pdf-lib/fontkit";
 import { EVENT_INFO } from "@/lib/constants";
 import { generateQrPngBuffer, getTicketQrUrl } from "@/lib/tickets";
 import type { TicketRow } from "@/types/database";
 
-const MIDNIGHT = rgb(13 / 255, 4 / 255, 7 / 255); // #0D0407
 const WINE = rgb(74 / 255, 9 / 255, 20 / 255); // #4A0914
 const ROSE = rgb(142 / 255, 24 / 255, 42 / 255); // #8E182A
 const AMBER = rgb(224 / 255, 158 / 255, 60 / 255); // #E09E3C
 const IVORY = rgb(252 / 255, 234 / 255, 209 / 255); // #FCEAD1
-const IVORY_50 = rgb(255 / 255, 247 / 255, 235 / 255); // #FFF7EB
-
-function loadOptionalFont(relativePath: string): Uint8Array | null {
-  try {
-    const fullPath = path.join(process.cwd(), "public", "fonts", relativePath);
-    if (fs.existsSync(fullPath)) {
-      return fs.readFileSync(fullPath);
-    }
-  } catch {
-    // Gracefully fall back to standard PDF fonts
-  }
-  return null;
-}
 
 /**
  * Replaces characters outside WinAnsi when falling back to standard Helvetica/Times
@@ -38,266 +23,253 @@ function sanitizeWinAnsi(text: string): string {
     .trim();
 }
 
+function drawCenteredText(
+  page: ReturnType<PDFDocument["addPage"]>,
+  text: string,
+  x: number,
+  y: number,
+  font: Awaited<ReturnType<PDFDocument["embedFont"]>>,
+  size: number,
+  color: ReturnType<typeof rgb>
+) {
+  page.drawText(text, {
+    x: x - font.widthOfTextAtSize(text, size) / 2,
+    y,
+    font,
+    size,
+    color,
+  });
+}
+
 export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
   const pdfDoc = await PDFDocument.create();
-  pdfDoc.registerFontkit(fontkit);
 
   pdfDoc.setTitle(`${EVENT_INFO.name} Pass - ${ticket.serial ?? ticket.id}`);
   pdfDoc.setAuthor(EVENT_INFO.name);
   pdfDoc.setSubject("Event Entry Pass");
 
-  // Landscape heirloom ticket card (620 x 290 pt)
-  const width = 620;
-  const height = 290;
+  const width = 720;
+  const height = 405;
   const page = pdfDoc.addPage([width, height]);
 
   const serifBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
-  const serifItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
   const sans = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const sansBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-  const teluguBytes = loadOptionalFont("NotoSerifTelugu-Bold.ttf");
-  const teluguFont = teluguBytes ? await pdfDoc.embedFont(teluguBytes) : null;
-
-  // Base ivory background
+  // Deep wine background and warm keepsake-ticket panels.
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: IVORY,
-  });
-
-  // Left midnight/wine stub panel
-  const stubWidth = 195;
-  page.drawRectangle({
-    x: 0,
-    y: 0,
-    width: stubWidth,
-    height,
-    color: MIDNIGHT,
-  });
-
-  // Inner wine accent band
-  page.drawRectangle({
-    x: 0,
-    y: height - 90,
-    width: stubWidth,
-    height: 90,
     color: WINE,
   });
 
-  // Amber outer border
+  const panelY = 16;
+  const panelHeight = height - 32;
+  const mainWidth = 474;
+  const stubX = 490;
+  const stubWidth = width - stubX - 16;
+
   page.drawRectangle({
-    x: 10,
-    y: 10,
-    width: width - 20,
-    height: height - 20,
-    borderColor: AMBER,
-    borderWidth: 1.5,
-  });
-
-  // Dashed tear line between stub and pass details
-  for (let y = 20; y < height - 20; y += 10) {
-    page.drawLine({
-      start: { x: stubWidth, y },
-      end: { x: stubWidth, y: y + 5 },
-      thickness: 1.2,
-      color: AMBER,
-    });
-  }
-
-  // Left stub branding
-  if (teluguFont) {
-    page.drawText(EVENT_INFO.titleTelugu, {
-      x: 24,
-      y: height - 95,
-      size: 24,
-      font: teluguFont,
-      color: AMBER,
-    });
-  } else {
-    page.drawText("PRIYA", {
-      x: 24,
-      y: height - 78,
-      size: 26,
-      font: serifBold,
-      color: AMBER,
-    });
-    page.drawText("RAAGALE", {
-      x: 24,
-      y: height - 106,
-      size: 22,
-      font: serifBold,
-      color: AMBER,
-    });
-  }
-
-  page.drawText("A Jamming Session", {
-    x: 24,
-    y: height - 134,
-    size: 14,
-    font: serifItalic,
+    x: 16,
+    y: panelY,
+    width: mainWidth,
+    height: panelHeight,
     color: IVORY,
   });
-
-  page.drawLine({
-    start: { x: 24, y: height - 150 },
-    end: { x: stubWidth - 24, y: height - 150 },
-    thickness: 0.75,
-    color: AMBER,
+  page.drawRectangle({
+    x: stubX,
+    y: panelY,
+    width: stubWidth,
+    height: panelHeight,
+    color: WINE,
   });
 
-  page.drawText("SING | CONNECT | FEEL", {
-    x: 24,
-    y: height - 170,
-    size: 8.5,
-    font: sansBold,
-    color: AMBER,
-  });
-
-  page.drawText("Together. Through Music.", {
-    x: 24,
-    y: 34,
-    size: 9.5,
-    font: serifItalic,
-    color: IVORY,
-  });
-
-  // Right pass content
-  const rightX = stubWidth + 24;
-
-  // Subtle amber music-note watermark on ivory body
+  // Subtle watercolor-like accents in the light panel.
   page.drawCircle({
-    x: rightX + 210,
-    y: 90,
-    size: 6,
-    color: AMBER,
-    opacity: 0.16,
-  });
-  page.drawLine({
-    start: { x: rightX + 215, y: 90 },
-    end: { x: rightX + 215, y: 126 },
-    thickness: 2,
-    color: AMBER,
-    opacity: 0.16,
-  });
-  page.drawLine({
-    start: { x: rightX + 215, y: 126 },
-    end: { x: rightX + 228, y: 120 },
-    thickness: 2,
-    color: AMBER,
-    opacity: 0.16,
-  });
-
-  page.drawText("YOUR EVENT PASS", {
-    x: rightX,
-    y: height - 42,
-    size: 9,
-    font: sansBold,
+    x: 52,
+    y: 348,
+    size: 43,
     color: ROSE,
+    opacity: 0.07,
+  });
+  page.drawCircle({
+    x: 468,
+    y: 54,
+    size: 45,
+    color: ROSE,
+    opacity: 0.07,
+  });
+  page.drawCircle({
+    x: 280,
+    y: 376,
+    size: 30,
+    color: AMBER,
+    opacity: 0.08,
   });
 
-  // Tier pill badge
-  const tierLabel = ticket.tier.toUpperCase();
-  const badgeColor =
-    ticket.tier === "VIP"
-      ? WINE
-      : ticket.tier === "Premium"
-      ? AMBER
-      : IVORY_50;
-  const badgeTextColor =
-    ticket.tier === "VIP" ? IVORY : MIDNIGHT;
-
-  const badgeWidth = 78;
+  // Double frames and perforated tear line.
   page.drawRectangle({
-    x: width - 32 - badgeWidth,
-    y: height - 50,
-    width: badgeWidth,
-    height: 20,
-    color: badgeColor,
+    x: 25,
+    y: 25,
+    width: 456,
+    height: 355,
     borderColor: AMBER,
-    borderWidth: 1,
+    borderWidth: 1.2,
   });
-  page.drawText(tierLabel, {
-    x: width - 32 - badgeWidth + (badgeWidth - sansBold.widthOfTextAtSize(tierLabel, 9)) / 2,
-    y: height - 43,
-    size: 9,
-    font: sansBold,
-    color: badgeTextColor,
+  page.drawRectangle({
+    x: stubX + 10,
+    y: 25,
+    width: stubWidth - 20,
+    height: 355,
+    borderColor: AMBER,
+    borderWidth: 1.2,
+  });
+  page.drawRectangle({
+    x: stubX + 15,
+    y: 30,
+    width: stubWidth - 30,
+    height: 345,
+    borderColor: AMBER,
+    borderWidth: 0.55,
+    opacity: 0.75,
   });
 
-  // Attendee name
-  const safeName = sanitizeWinAnsi(ticket.name) || "Guest";
-  page.drawText(safeName.slice(0, 28), {
-    x: rightX,
-    y: height - 78,
-    size: 22,
-    font: serifBold,
-    color: WINE,
+  for (let y = panelY + 5; y < height - panelY - 5; y += 11) {
+    page.drawLine({
+      start: { x: stubX, y },
+      end: { x: stubX, y: y + 5 },
+      thickness: 1.5,
+      color: AMBER,
+    });
+  }
+
+  // Hero emblem on the left side of the ticket.
+  const emblemPath = path.join(
+    process.cwd(),
+    "public",
+    "images",
+    "hero-logo-ticket.png"
+  );
+  const emblem = await pdfDoc.embedPng(fs.readFileSync(emblemPath));
+  const emblemSize = 244;
+  const emblemX = 34;
+  const emblemY = (height - emblemSize) / 2;
+  page.drawCircle({
+    x: emblemX + emblemSize / 2,
+    y: emblemY + emblemSize / 2,
+    size: emblemSize / 2 + 4,
+    borderColor: AMBER,
+    borderWidth: 1.2,
+    opacity: 0.8,
+  });
+  page.drawImage(emblem, {
+    x: emblemX,
+    y: emblemY,
+    width: emblemSize,
+    height: emblemSize,
   });
 
-  // Metadata lines (tier and serial only — no prices printed on the ticket)
-  const details: Array<[string, string]> = [
-    ["SERIAL", ticket.serial ?? "PENDING"],
-    ["TIER", ticket.tier],
-    ["DATES", sanitizeWinAnsi(EVENT_INFO.dates)],
-    ["LOCATION", sanitizeWinAnsi(EVENT_INFO.location)],
-    ["TIMING", sanitizeWinAnsi(EVENT_INFO.timing)],
-  ];
-
-  let curY = height - 114;
-  for (const [label, value] of details) {
+  // Event details on the light panel.
+  const detailsX = 305;
+  const detailsWidth = 160;
+  const drawField = (label: string, value: string, labelY: number) => {
     page.drawText(label, {
-      x: rightX,
-      y: curY,
-      size: 7.5,
+      x: detailsX,
+      y: labelY,
+      size: 10,
       font: sansBold,
       color: ROSE,
     });
-    page.drawText(value.slice(0, 32), {
-      x: rightX + 66,
-      y: curY,
-      size: 10,
-      font: label === "SERIAL" ? sansBold : sans,
-      color: label === "SERIAL" ? WINE : MIDNIGHT,
+
+    const fontSize = Math.min(
+      13,
+      detailsWidth / Math.max(sansBold.widthOfTextAtSize(value, 1), 1)
+    );
+    page.drawText(value, {
+      x: detailsX,
+      y: labelY - 21,
+      size: fontSize,
+      font: sansBold,
+      color: WINE,
     });
-    curY -= 20;
-  }
 
-  if (ticket.song_request) {
-    const safeSong = sanitizeWinAnsi(ticket.song_request).slice(0, 34);
-    if (safeSong) {
-      page.drawText("SONG", {
-        x: rightX,
-        y: curY,
-        size: 7.5,
-        font: sansBold,
-        color: ROSE,
-      });
-      page.drawText(safeSong, {
-        x: rightX + 66,
-        y: curY,
-        size: 9.5,
-        font: serifItalic,
-        color: MIDNIGHT,
-      });
-    }
-  }
+    page.drawLine({
+      start: { x: detailsX, y: labelY - 31 },
+      end: { x: detailsX + detailsWidth, y: labelY - 31 },
+      thickness: 0.6,
+      color: AMBER,
+      opacity: 0.8,
+    });
+  };
 
-  // QR Code frame on right side (encodes SITE_URL/ticket/{qr_token})
+  page.drawLine({
+    start: { x: detailsX, y: 354 },
+    end: { x: detailsX + detailsWidth, y: 354 },
+    thickness: 0.8,
+    color: AMBER,
+  });
+  page.drawText("NAME:", {
+    x: detailsX,
+    y: 328,
+    size: 10,
+    font: sansBold,
+    color: ROSE,
+  });
+  const safeName = sanitizeWinAnsi(ticket.name) || "Guest";
+  const nameSize = Math.min(
+    15,
+    detailsWidth / Math.max(serifBold.widthOfTextAtSize(safeName, 1), 1)
+  );
+  page.drawText(safeName, {
+    x: detailsX,
+    y: 305,
+    size: nameSize,
+    font: serifBold,
+    color: WINE,
+  });
+  page.drawLine({
+    start: { x: detailsX, y: 294 },
+    end: { x: detailsX + detailsWidth, y: 294 },
+    thickness: 0.7,
+    color: AMBER,
+  });
+
+  drawField("DATE:", sanitizeWinAnsi(EVENT_INFO.dates).toUpperCase(), 266);
+  drawField("LOCATION:", sanitizeWinAnsi(EVENT_INFO.location).toUpperCase(), 190);
+  drawField("TIMING:", sanitizeWinAnsi(EVENT_INFO.timing).toUpperCase(), 114);
+
+  // QR entry stub.
+  const stubCenter = stubX + stubWidth / 2;
+  page.drawText("TIER:", {
+    x: stubCenter - sansBold.widthOfTextAtSize("TIER:", 10) / 2,
+    y: 333,
+    size: 10,
+    font: sansBold,
+    color: AMBER,
+  });
+  const tierLabel = ticket.tier.toUpperCase();
+  drawCenteredText(page, tierLabel, stubCenter, 312, serifBold, 15, IVORY);
+
   const qrBuffer = await generateQrPngBuffer(getTicketQrUrl(ticket.qr_token));
   const qrImage = await pdfDoc.embedPng(qrBuffer);
-  const qrSize = 118;
-  const qrX = width - 32 - qrSize;
-  const qrY = 78;
+  const qrSize = 102;
+  const qrX = stubCenter - qrSize / 2;
+  const qrY = 169;
 
   page.drawRectangle({
-    x: qrX - 6,
-    y: qrY - 6,
-    width: qrSize + 12,
-    height: qrSize + 12,
+    x: qrX - 7,
+    y: qrY - 7,
+    width: qrSize + 14,
+    height: qrSize + 14,
     color: rgb(1, 1, 1),
+  });
+  page.drawRectangle({
+    x: qrX - 11,
+    y: qrY - 11,
+    width: qrSize + 22,
+    height: qrSize + 22,
     borderColor: AMBER,
     borderWidth: 1,
   });
@@ -309,29 +281,53 @@ export async function generateTicketPdf(ticket: TicketRow): Promise<Buffer> {
     height: qrSize,
   });
 
-  page.drawText("Present QR at entry", {
-    x: qrX + 14,
-    y: qrY - 22,
-    size: 8,
-    font: sans,
-    color: ROSE,
-  });
+  drawCenteredText(page, "SCAN FOR ENTRY", stubCenter, 144, sansBold, 10, IVORY);
+  drawCenteredText(page, "TICKET NO:", stubCenter, 106, sansBold, 9, AMBER);
+  const serial = `#${ticket.serial ?? "PENDING"}`;
+  const serialSize = Math.min(
+    12,
+    (stubWidth - 32) / Math.max(sansBold.widthOfTextAtSize(serial, 1), 1)
+  );
+  drawCenteredText(page, serial, stubCenter, 86, sansBold, serialSize, IVORY);
+  drawCenteredText(
+    page,
+    "NON-TRANSFERABLE - VALID FOR ONE ENTRY",
+    stubCenter,
+    51,
+    sans,
+    6.3,
+    IVORY
+  );
 
-  // Footer note
-  page.drawLine({
-    start: { x: rightX, y: 42 },
-    end: { x: width - 30, y: 42 },
-    thickness: 0.5,
-    color: AMBER,
-  });
-
-  page.drawText("Valid for single entry check-in | Non-transferable", {
-    x: rightX,
-    y: 26,
-    size: 7.5,
-    font: sans,
-    color: ROSE,
-  });
+  // Small ornamental corner details keep the card aligned with the reference.
+  for (const [x, y, dx, dy] of [
+    [34, 34, 1, 1],
+    [472, 34, -1, 1],
+    [34, 372, 1, -1],
+    [472, 372, -1, -1],
+  ]) {
+    page.drawLine({
+      start: { x, y },
+      end: { x: x + dx * 18, y },
+      thickness: 0.7,
+      color: AMBER,
+      opacity: 0.8,
+    });
+    page.drawLine({
+      start: { x, y },
+      end: { x, y: y + dy * 18 },
+      thickness: 0.7,
+      color: AMBER,
+      opacity: 0.8,
+    });
+    page.drawCircle({
+      x: x + dx * 7,
+      y: y + dy * 7,
+      size: 2,
+      color: AMBER,
+      opacity: 0.8,
+    });
+  }
 
   const pdfBytes = await pdfDoc.save();
   return Buffer.from(pdfBytes);
