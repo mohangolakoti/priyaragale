@@ -1,4 +1,4 @@
--- Priya Raagale – A Jamming Session
+-- Priya Raagaalee – A Jamming Session
 -- Migration 002: Add pricing breakdown columns to public.orders
 
 ALTER TABLE public.orders

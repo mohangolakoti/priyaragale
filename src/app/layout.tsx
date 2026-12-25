@@ -38,9 +38,9 @@ const notoTelugu = Noto_Serif_Telugu({
 });
 
 export const metadata: Metadata = {
-  title: "Priya Raagale — A Jamming Session",
+  title: "Priya Raagaalee — A Jamming Session",
   description:
-    "Sing • Connect • Feel. Join us on 15–17 Jan 2027 in Kakinada for an intimate evening of timeless melodies with Thanmayee Pingali.",
+    "Sing • Connect • Feel. Join us on 16 Jan 2027 in Kakinada for an intimate evening of timeless melodies with Thanmayee Pingali.",
 };
 
 export const viewport: Viewport = {

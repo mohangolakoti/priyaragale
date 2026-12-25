@@ -4,7 +4,7 @@ import { AdminHeader } from "@/components/AdminHeader";
 import { AdminDashboard } from "@/components/AdminDashboard";
 
 export const metadata = {
-  title: "Admin Dashboard — Priya Raagale",
+  title: "Admin Dashboard — Priya Raagaalee",
 };
 
 export const dynamic = "force-dynamic";

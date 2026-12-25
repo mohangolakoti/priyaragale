@@ -1,10 +1,10 @@
-# Project Context — Priya Raagale – A Jamming Session
+# Project Context — Priya Raagaalee – A Jamming Session
 
 > **Note:** The resume prompt referenced a "master context below" that was not included in the message. This file captures the verified context directly from the codebase so any future agent or account can continue immediately. Paste any additional original master-context notes into the section at the bottom if needed.
 
 ## Event Overview
 - **Title (Telugu):** `ప్రియ రాగాలే`
-- **Title (English):** `Priya Raagale – A Jamming Session`
+- **Title (English):** `Priya Raagaalee – A Jamming Session`
 - **Tagline:** `Sing • Connect • Feel`
 - **Description:** A musical evening filled with timeless melodies, good vibes and togetherness.
 - **Dates:** `15 – 17 Jan 2027`
@@ -99,7 +99,7 @@
    - `src/lib/supabase/browser.ts` is a 1-line re-export of `src/lib/supabase/client.ts`.
    - `src/lib/supabase/server.ts` also re-exports admin helpers from `src/lib/supabase/admin.ts`.
 7. **`SITE_URL` vs `NEXT_PUBLIC_APP_URL`:** `tickets.ts` and `email.ts` check `process.env.SITE_URL` before `getAppUrl()`, while `cashfree.ts` uses `getAppUrl()` only, and `.env.example` does not document `SITE_URL`.
-8. **Missing Telugu PDF font:** `src/lib/pdf.ts` looks for `public/fonts/NotoSerifTelugu-Bold.ttf`; absent, so PDFs render Latin `"PRIYA RAAGALE"` fallback.
+8. **Missing Telugu PDF font:** `src/lib/pdf.ts` looks for `public/fonts/NotoSerifTelugu-Bold.ttf`; absent, so PDFs render Latin `"Priya Raagaalee"` fallback.
 9. **Social fallback URLs:** `SOCIAL_LINKS` default to generic roots (`https://chat.whatsapp.com/`, etc.) until env vars are set.
 10. **Cashfree timestamp skew guard:** `verifyCashfreeWebhookSignature()` skips the 10-minute skew check if `x-webhook-timestamp` is non-numeric.
 
@@ -130,15 +130,15 @@
 ### Stitch Screen → Section Map
 | Section | Desktop Screen | Mobile Screen | Notes |
 | --- | --- | --- | --- |
-| Header | `Priya Raagale Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagale Hero (Mobile)` (`node_590252725609852998`) | Sticky header inside Hero screens |
-| Hero | `Priya Raagale Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagale Hero (Mobile)` (`node_590252725609852998`) | Uses `/images/hero-logo.webp` + live countdown to 16 Jan 2027 |
-| Singer | `Priya Raagale Singer (Desktop)` (`node_12748180970364363802`) | `Priya Raagale Singer (Mobile)` (`node_8805212543319458655`) | Standalone screen |
-| Tickets | `Priya Raagale Tickets (Desktop)` (`node_7424730878210252493`) | `Priya Raagale Tickets (Mobile)` (`node_6156822107642450798`) | Standalone screen |
-| Team | `Priya Raagale Organising Team (Desktop)` (`node_14767058635646968839`) | `Priya Raagale Organising Team (Mobile)` (`node_17780311705975568609`) | Standalone screen |
-| Sponsors | `Priya Raagale Sponsors (Desktop)` (`node_17053134289169445425`) | `Priya Raagale Sponsors (Mobile)` (`node_4766169672104107937`) | Standalone screen |
-| Venue | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Top section of Venue & Footer screen |
-| Final CTA | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Included as banner inside Venue & Footer screen |
-| Footer | `Priya Raagale Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagale Venue & Footer (Mobile)` (`node_974013549122703269`) | Bottom section of Venue & Footer screen |
+| Header | `Priya Raagaalee Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagaalee Hero (Mobile)` (`node_590252725609852998`) | Sticky header inside Hero screens |
+| Hero | `Priya Raagaalee Hero (Desktop)` (`node_9442030911350662122`) | `Priya Raagaalee Hero (Mobile)` (`node_590252725609852998`) | Uses `/images/hero-logo.webp` + live countdown to 16 Jan 2027 |
+| Singer | `Priya Raagaalee Singer (Desktop)` (`node_12748180970364363802`) | `Priya Raagaalee Singer (Mobile)` (`node_8805212543319458655`) | Standalone screen |
+| Tickets | `Priya Raagaalee Tickets (Desktop)` (`node_7424730878210252493`) | `Priya Raagaalee Tickets (Mobile)` (`node_6156822107642450798`) | Standalone screen |
+| Team | `Priya Raagaalee Organising Team (Desktop)` (`node_14767058635646968839`) | `Priya Raagaalee Organising Team (Mobile)` (`node_17780311705975568609`) | Standalone screen |
+| Sponsors | `Priya Raagaalee Sponsors (Desktop)` (`node_17053134289169445425`) | `Priya Raagaalee Sponsors (Mobile)` (`node_4766169672104107937`) | Standalone screen |
+| Venue | `Priya Raagaalee Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagaalee Venue & Footer (Mobile)` (`node_974013549122703269`) | Top section of Venue & Footer screen |
+| Final CTA | `Priya Raagaalee Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagaalee Venue & Footer (Mobile)` (`node_974013549122703269`) | Included as banner inside Venue & Footer screen |
+| Footer | `Priya Raagaalee Venue & Footer (Desktop)` (`node_17886142229475828973`) | `Priya Raagaalee Venue & Footer (Mobile)` (`node_974013549122703269`) | Bottom section of Venue & Footer screen |
 
 > Note: Screenshots in Stitch MCP returned `{}` (empty); screen HTML files were downloaded directly as the source of truth. Every section has a matching Desktop + Mobile design.
 

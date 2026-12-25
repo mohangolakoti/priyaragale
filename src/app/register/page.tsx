@@ -5,7 +5,7 @@ import { RegistrationForm } from "@/components/RegistrationForm";
 import type { TicketTier } from "@/types/database";
 
 export const metadata = {
-  title: "Register — Priya Raagale",
+  title: "Register — Priya Raagaalee",
 };
 
 const TIER_PARAM_MAP: Record<string, TicketTier> = {
@@ -45,7 +45,7 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
           <div className="w-full max-w-4xl bg-ivory text-midnight/85 rounded-xl border border-amber shadow-2xl p-5 sm:p-gutter-xl flex flex-col gap-gutter-xl">
             <div className="text-center flex flex-col items-center gap-gutter-xs border-b border-wine/20 pb-gutter-lg">
               <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-wine">
-                ♫ Register for the Jamming Session
+                Register for the Jamming Session
               </h1>
               <p className="font-body text-body-lg text-wine/70">
                 Let&apos;s be a part of this musical journey!

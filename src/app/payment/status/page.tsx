@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { PaymentStatusClient } from "@/components/PaymentStatusClient";
 
 export const metadata = {
-  title: "Payment Status — Priya Raagale",
+  title: "Payment Status — Priya Raagaalee",
 };
 
 export const dynamic = "force-dynamic";

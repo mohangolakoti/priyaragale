@@ -22,7 +22,7 @@ export async function sendOrderTicketsEmail(
 ): Promise<{ sent: boolean; id?: string; skipped?: boolean }> {
   const apiKey = process.env.RESEND_API_KEY;
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL || "Priya Raagale <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL || "Priya Raagaalee <onboarding@resend.dev>";
 
   if (!apiKey) {
     console.warn("RESEND_API_KEY not configured — skipping ticket email send.");

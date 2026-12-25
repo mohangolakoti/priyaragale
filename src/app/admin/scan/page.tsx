@@ -4,7 +4,7 @@ import { AdminHeader } from "@/components/AdminHeader";
 import { QrScanner } from "@/components/QrScanner";
 
 export const metadata = {
-  title: "QR Scanner — Priya Raagale",
+  title: "QR Scanner — Priya Raagaalee",
 };
 
 export const dynamic = "force-dynamic";

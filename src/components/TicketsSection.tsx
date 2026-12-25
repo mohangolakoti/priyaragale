@@ -1,4 +1,4 @@
-import { CheckCircle2, Info } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { TICKETS_CONTENT } from "@/config/content";
 import { PillButton } from "@/components/PillButton";
 import { ScrollReveal } from "@/components/ScrollReveal";

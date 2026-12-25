@@ -233,7 +233,7 @@ export function PaymentStatusClient({ orderId }: { orderId: string }) {
                   {EVENT_INFO.titleTelugu}
                 </span>
                 <span className="font-label text-label-sm text-rose uppercase tracking-widest">
-                  PRIYA RAAGALE
+                  Priya Raagaalee
                 </span>
                 <span className="font-script text-script-lg-mobile text-wine/70">
                   {EVENT_INFO.subtitle}

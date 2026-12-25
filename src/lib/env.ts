@@ -25,7 +25,7 @@ const serverEnvSchema = z.object({
   RESEND_FROM_EMAIL: z
     .string()
     .min(1, "RESEND_FROM_EMAIL is required")
-    .default("Priya Raagale <onboarding@resend.dev>"),
+    .default("Priya Raagaalee <onboarding@resend.dev>"),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

@@ -41,7 +41,7 @@ export const TIER_LIST: TierConfig[] = [
     label: "Premium",
     price: tiers.premium.price,
     pairPrice: tiers.premium.pairPrice,
-    perk: "Preferred mid-hall seating & refreshments",
+    perk: "Preferred mid-hall seating",
   },
   {
     id: "VIP",

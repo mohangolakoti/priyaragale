@@ -41,7 +41,7 @@ export const LANDING_EVENT = {
   ...EVENT_INFO,
   wordmark: EVENT_INFO.name,
   wordmarkSubtitle: "JAMMING SESSION",
-  displayDate: "16 Jan 2027",
+  displayDate: EVENT_INFO.dates,
   displayTime: "Evenings",
   countdownTargetIso: "2027-01-16T18:00:00+05:30",
   countdownEndedLabel: "Happening now",
@@ -53,7 +53,7 @@ export const HERO_CONTENT = {
   headingAccent: "Feel.",
   description: EVENT_INFO.description,
   logoSrc: "/images/hero-logo.webp",
-  logoAlt: "Priya Raagale - A Jamming Session official circular emblem",
+  logoAlt: "Priya Raagaalee - A Jamming Session official circular emblem",
   primaryCta: { label: "Get Tickets", href: "#tickets" },
   secondaryCta: { label: "View Venue", href: "#venue" },
   scrollLabel: "Scroll",
@@ -81,7 +81,7 @@ export const SINGER_SECTION_CONTENT = {
   watermark: "VOICE",
   badgeLabel: "Live Vocals",
   photo: "/images/singer.webp",
-  photoAlt: "Thanmayee Pingali, featured vocalist for Priya Raagale",
+  photoAlt: "Thanmayee Pingali, featured vocalist for Priya Raagaalee",
   name: SINGER_INFO.name,
   role: SINGER_INFO.role,
   bio: SINGER_INFO.bio,
@@ -97,17 +97,18 @@ export const SINGER_SECTION_CONTENT = {
 const TIER_PERKS: Record<"standard" | "premium" | "vip", string[]> = {
   standard: [
     "Entry and standard zone access",
-    "Complementary beverages",
+    "Complimentary beverages",
     "Wrist bands",
   ],
   premium: [
     "Prime center zone seating",
-    "Complementary beverages",
+    "Complimentary beverages",
     "Wrist bands",
   ],
   vip: [
     "Front stage lounge seating",
-    "Complementary beverages",
+    "Complimentary reel",
+    "Complimentary beverages",
     "Wrist bands",
   ],
 };
@@ -179,7 +180,7 @@ export const LANDING_LINKS = {
 // TODO: Set NEXT_PUBLIC_INSTAGRAM_URL, NEXT_PUBLIC_WHATSAPP_URL, and NEXT_PUBLIC_CONTACT_EMAIL in env.
 export const FOOTER_CONTENT = {
   logoSrc: "/images/hero-logo.webp",
-  logoAlt: "Priya Raagale logo",
+  logoAlt: "Priya Raagaalee logo",
   brandName: EVENT_INFO.name,
   tagline: EVENT_INFO.footerLine,
   copyright: `© 2027 ${EVENT_INFO.fullTitle}. All rights reserved.`,

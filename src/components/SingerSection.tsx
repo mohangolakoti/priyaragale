@@ -39,11 +39,11 @@ export function SingerSection() {
       className="relative w-full overflow-hidden bg-gradient-to-b lg:bg-gradient-to-br from-wine via-midnight to-midnight text-ivory py-16 lg:py-24 px-5 md:px-10 lg:px-20 flex items-center justify-center"
     >
       <ScrollReveal className="relative w-full max-w-7xl mx-auto">
-        {/* Big Rounded Glass Panel (backdrop-blur on sibling layer so singer mix-blend-lighten blends with glow & ring) */}
-        <div className="relative rounded-xl grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[640px] overflow-visible">
+        {/* Big Rounded Glass Panel (backdrop-blur on sibling layer so singer drop-shadow blends cleanly) */}
+        <div className="relative rounded-lg lg:rounded-xl grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[640px] overflow-visible">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-xl bg-ivory/[0.08] backdrop-blur-md border border-amber/30"
+            className="pointer-events-none absolute inset-0 rounded-lg lg:rounded-xl bg-ivory/[0.08] backdrop-blur-md border border-amber/30"
           />
 
           {/* Visual Column: Singer Cutout, Glow, Ring, Staff Lines & Floating Notes */}
@@ -60,17 +60,17 @@ export function SingerSection() {
               <span className="block w-full h-px bg-amber" />
             </div>
 
-            {/* Amber & Terracotta Radial Glow */}
+            {/* Large Amber & Terracotta Radial Glow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 lg:w-96 lg:h-96 rounded-full bg-amber/10 blur-3xl"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 lg:w-96 lg:h-96 rounded-full bg-amber/25 blur-3xl"
             />
             <div
               aria-hidden="true"
               className="hidden lg:block pointer-events-none absolute bottom-12 left-1/3 w-72 h-72 rounded-full bg-terracotta/25 blur-3xl"
             />
 
-            {/* Thin Amber Circle Ring Behind Singer */}
+            {/* Big Thin Amber Circle Ring Behind Singer */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 lg:w-96 lg:h-96 rounded-full border-2 border-amber/60"
@@ -91,20 +91,19 @@ export function SingerSection() {
             />
 
             {/* Singer Cutout */}
-            <div className="relative -mt-10 lg:-mt-16 w-72 h-72 sm:w-80 sm:h-80 lg:w-full lg:max-w-md lg:h-[680px] overflow-hidden flex items-end justify-center">
+            <div className="relative -mt-10 lg:-mt-16 w-72 h-80 lg:w-full lg:max-w-md lg:h-[680px] overflow-hidden flex items-end justify-center">
               <Image
                 src={SINGER_SECTION_CONTENT.photo}
                 alt={SINGER_SECTION_CONTENT.photoAlt}
                 fill
-                sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 448px"
-                className="object-cover object-[50%_46%] lg:object-[50%_76%] scale-[1.2] lg:scale-[1.35] origin-bottom singer-tint"
+                sizes="(max-width: 1024px) 288px, 448px"
+                className="object-cover object-top lg:object-contain lg:object-bottom"
               />
             </div>
 
-            
           </div>
 
-          {/* Bio Column: Watermark, Heading, Role, Bio, Chips, Socials & CTA */}
+          {/* Bio Column: Watermark, Heading, Role, Bio, Chips & Follow CTA */}
           <div className="lg:col-span-6 relative flex flex-col justify-center gap-gutter-md lg:gap-gutter-lg p-gutter-lg lg:p-gutter-xl lg:pr-12 overflow-hidden border-t border-amber/20 lg:border-t-0">
             {/* Faint Outlined 'VOICE' Watermark */}
             <span
@@ -163,13 +162,14 @@ export function SingerSection() {
               ))}
             </div>
 
-            {/* Instagram Follow */}
+            {/* Primary Amber Follow CTA */}
             <div className="relative z-10 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <PillButton
                 href={SINGER_SECTION_CONTENT.ctaHref}
                 variant="primary"
                 size="lg"
                 className="w-full sm:w-auto"
+                ariaLabel={`Follow ${SINGER_SECTION_CONTENT.name} on Instagram`}
                 external
               >
                 <InstagramIcon className="w-5 h-5" />

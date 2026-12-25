@@ -12,7 +12,7 @@ import type { TicketRow } from "@/types/database";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Event Pass — Priya Raagale",
+  title: "Event Pass — Priya Raagaalee",
 };
 
 export default async function TicketPassPage({
@@ -85,7 +85,7 @@ export default async function TicketPassPage({
                   {EVENT_INFO.titleTelugu}
                 </span>
                 <span className="font-label text-label-sm text-rose uppercase tracking-widest">
-                  PRIYA RAAGALE
+                  Priya Raagaalee
                 </span>
                 <span className="font-script text-script-lg-mobile sm:text-script-lg text-wine/70 pt-1">
                   {EVENT_INFO.subtitle}

@@ -11,8 +11,8 @@ export const TEAM_SECTION_COPY = {
   headingAccent: "Organising Team",
   tagline: "Bringing music, people and passion together!",
   groupPhoto: "/images/team.webp",
-  groupPhotoAlt: "Priya Raagale Organising Team group photo",
-  groupBadge: "Team Priya Raagale",
+  groupPhotoAlt: "Priya Raagaalee Organising Team group photo",
+  groupBadge: "Team Priya Raagaalee",
 } as const;
 
 // TODO: Replace placeholder "Organiser" roles with each member's actual role.

@@ -43,7 +43,7 @@ export function Header({ currentPath }: HeaderProps) {
           onClick={() => setMenuOpen(false)}
           className="flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
         >
-          <span className="font-headline text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] text-ivory font-semibold leading-none">
+          <span className="font-headline text-[18px] md:text-[22px] text-ivory font-semibold leading-none">
             {LANDING_EVENT.wordmark}
           </span>
           <span className="font-label text-[10px] md:text-label-sm uppercase text-amber tracking-[1.6px] mt-1">

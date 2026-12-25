@@ -79,7 +79,7 @@ export async function createCashfreeOrder(
       notify_url: `${appUrl}/api/cashfree/webhook`,
       payment_methods: "cc,dc,upi,nb",
     },
-    order_note: "Priya Raagale – A Jamming Session (15–17 Jan 2027, Kakinada)",
+    order_note: "Priya Raagaalee - A Jamming Session (16 Jan 2027, Kakinada)",
   };
 
   const response = await fetch(`${baseUrl}/orders`, {

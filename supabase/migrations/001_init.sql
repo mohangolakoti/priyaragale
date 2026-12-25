@@ -1,4 +1,4 @@
--- Priya Raagale – A Jamming Session
+-- Priya Raagaalee – A Jamming Session
 -- Migration 001: orders, tickets, admins, ticket_serial_seq, next_serial(), indexes, RLS, private tickets bucket
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;

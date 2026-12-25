@@ -5,7 +5,7 @@ import { getAdminUser } from "@/lib/auth";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 
 export const metadata = {
-  title: "Admin Login — Priya Raagale",
+  title: "Admin Login — Priya Raagaalee",
 };
 
 export const dynamic = "force-dynamic";

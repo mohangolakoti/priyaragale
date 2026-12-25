@@ -1,8 +1,8 @@
 export const EVENT_INFO = {
   titleTelugu: "ప్రియ రాగాలే",
-  name: "Priya Raagale",
+  name: "Priya Raagaalee",
   subtitle: "A Jamming Session",
-  fullTitle: "Priya Raagale - A Jamming Session",
+  fullTitle: "Priya Raagaalee - A Jamming Session",
   tagline: "Sing • Connect • Feel",
   description:
     "A musical evening filled with timeless melodies, good vibes and togetherness.",
@@ -37,10 +37,10 @@ export const SINGER_INFO = {
 
 export const TEAM_INFO = {
   headingLine1: "Team",
-  headingLine2: "Priya Raagale",
+  headingLine2: "Priya Raagaalee",
   tagline: "Bringing music, people and passion together!",
   groupPhoto: "/images/team_group.jpeg",
-  groupPhotoAlt: "Team Priya Raagale organising committee group photo",
+  groupPhotoAlt: "Team Priya Raagaalee organising committee group photo",
 } as const;
 
 export const HOME_COPY = {
