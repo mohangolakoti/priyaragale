@@ -62,35 +62,22 @@ export async function POST(
     const attachments: TicketAttachment[] = [];
 
     for (const ticket of tickets) {
-      let pdfBuffer: Buffer | null = null;
+      const pdfBuffer = await generateTicketPdf(ticket);
+      const storagePath =
+        ticket.pdf_path || `${order.id}/${ticket.serial ?? ticket.id}.pdf`;
 
-      if (ticket.pdf_path) {
-        const { data: file } = await supabase.storage
-          .from(bucket)
-          .download(ticket.pdf_path);
-        if (file) {
-          pdfBuffer = Buffer.from(await file.arrayBuffer());
-        }
-      }
+      const { error: uploadErr } = await supabase.storage
+        .from(bucket)
+        .upload(storagePath, pdfBuffer, {
+          contentType: "application/pdf",
+          upsert: true,
+        });
 
-      if (!pdfBuffer) {
-        pdfBuffer = await generateTicketPdf(ticket);
-        const storagePath =
-          ticket.pdf_path || `${order.id}/${ticket.serial ?? ticket.id}.pdf`;
-
-        const { error: uploadErr } = await supabase.storage
-          .from(bucket)
-          .upload(storagePath, pdfBuffer, {
-            contentType: "application/pdf",
-            upsert: true,
-          });
-
-        if (!uploadErr && !ticket.pdf_path) {
-          await supabase
-            .from("tickets")
-            .update({ pdf_path: storagePath })
-            .eq("id", ticket.id);
-        }
+      if (!uploadErr && !ticket.pdf_path) {
+        await supabase
+          .from("tickets")
+          .update({ pdf_path: storagePath })
+          .eq("id", ticket.id);
       }
 
       attachments.push({ ticket, pdfBuffer });

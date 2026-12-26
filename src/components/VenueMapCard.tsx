@@ -16,7 +16,6 @@ export function VenueMapCard({
   directionsUrl,
   mapEmbedUrl,
 }: VenueMapCardProps) {
-  const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeFailed, setIframeFailed] = useState(false);
   const showIframe = Boolean(mapEmbedUrl) && !iframeFailed;
 
@@ -74,11 +73,8 @@ export function VenueMapCard({
           src={mapEmbedUrl}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          onLoad={() => setIframeLoaded(true)}
           onError={() => setIframeFailed(true)}
-          className={`map-dark-filter absolute inset-0 w-full h-full border-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-            iframeLoaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="map-dark-filter absolute inset-0 w-full h-full border-0"
         />
       )}
 
@@ -96,7 +92,7 @@ export function VenueMapCard({
       </div>
 
       {/* Centered Glowing Amber Pin (visible when stylized map is showing) */}
-      {(!showIframe || !iframeLoaded) && (
+      {!showIframe && (
         <div className="relative z-10 self-center flex flex-col items-center">
           <span className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-amber text-midnight flex items-center justify-center pin-glow">
             <MapPin

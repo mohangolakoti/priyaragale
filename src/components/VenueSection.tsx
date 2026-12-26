@@ -2,7 +2,6 @@ import {
   ArrowUpRight,
   Calendar,
   Clock,
-  MapPin,
   ParkingSquare,
   QrCode,
 } from "lucide-react";
@@ -70,99 +69,71 @@ export function VenueSection() {
 
         {/* Large Rounded Glass Panel: Map Left, Details Right */}
         <ScrollReveal delayMs={100}>
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none blur-sm"
-            >
-              <GlassCard className="w-full p-gutter-md lg:p-8 bg-ivory/[0.06] grid grid-cols-1 lg:grid-cols-2 items-stretch gap-gutter-lg lg:gap-gutter-xl">
-                <VenueMapCard
-                  venueName={VENUE_CONFIG.name}
-                  city={VENUE_CONFIG.city}
-                  directionsUrl={VENUE_CONFIG.directionsUrl}
-                  mapEmbedUrl={VENUE_CONFIG.mapEmbedUrl}
-                />
+          <GlassCard className="w-full p-gutter-md lg:p-8 bg-ivory/[0.06] grid grid-cols-1 lg:grid-cols-2 items-stretch gap-gutter-lg lg:gap-gutter-xl">
+            <VenueMapCard
+              venueName={VENUE_CONFIG.name}
+              city={VENUE_CONFIG.city}
+              directionsUrl={VENUE_CONFIG.directionsUrl}
+              mapEmbedUrl={VENUE_CONFIG.mapEmbedUrl}
+            />
 
-                <div className="flex flex-col justify-center gap-gutter-md lg:gap-gutter-lg">
-                  <div className="flex flex-col gap-gutter-xs">
-                    <h3 className="font-headline text-title-lg lg:text-headline-md text-ivory">
-                      {VENUE_CONFIG.name}
-                    </h3>
-                    <p className="font-body text-body-md text-ivory/75">
-                      {VENUE_CONFIG.address}
-                    </p>
-                  </div>
+            <div className="flex flex-col justify-center gap-gutter-md lg:gap-gutter-lg">
+              <div className="flex flex-col gap-gutter-xs">
+                <h3 className="font-headline text-title-lg lg:text-headline-md text-ivory">
+                  {VENUE_CONFIG.name}
+                </h3>
+                <p className="font-body text-body-md text-ivory/75">
+                  {VENUE_CONFIG.address}
+                </p>
+              </div>
 
-                  {/* Data-driven Schedule Cards (supports 1 or multiple days) */}
-                  <div className="flex flex-col gap-gutter-sm">
-                    {VENUE_CONFIG.schedule.map((item) => (
-                      <div
-                        key={`${item.dateLabel}-${item.time}`}
-                        className="rounded-lg bg-ivory/[0.06] border border-amber/30 p-3.5 lg:p-5 flex flex-wrap items-center justify-between gap-2 lg:gap-gutter-md"
-                      >
-                        <div className="flex items-center gap-gutter-sm lg:gap-gutter-md">
-                          <span className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-amber/15 border border-amber/35 text-amber flex items-center justify-center shrink-0">
-                            <Calendar
-                              aria-hidden="true"
-                              className="w-[18px] h-[18px] lg:w-[22px] lg:h-[22px]"
-                            />
-                          </span>
-                          <div className="flex flex-col">
-                            <span className="font-label text-label-sm uppercase text-amber tracking-wider">
-                              Event Date
-                            </span>
-                            <span className="font-title text-label-lg lg:text-title-lg font-bold text-ivory">
-                              {item.dateLabel}
-                            </span>
-                          </div>
-                        </div>
-
-                        <span className="inline-flex items-center rounded-full bg-midnight/60 border border-amber/35 px-3 lg:px-4 py-1 lg:py-1.5 font-label text-label-sm lg:text-label-lg text-amber tabular-nums shrink-0">
-                          {item.time}
+              {/* Data-driven Schedule Cards (supports 1 or multiple days) */}
+              <div className="flex flex-col gap-gutter-sm">
+                {VENUE_CONFIG.schedule.map((item) => (
+                  <div
+                    key={`${item.dateLabel}-${item.time}`}
+                    className="rounded-lg bg-ivory/[0.06] border border-amber/30 p-3.5 lg:p-5 flex flex-wrap items-center justify-between gap-2 lg:gap-gutter-md"
+                  >
+                    <div className="flex items-center gap-gutter-sm lg:gap-gutter-md">
+                      <span className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-amber/15 border border-amber/35 text-amber flex items-center justify-center shrink-0">
+                        <Calendar
+                          aria-hidden="true"
+                          className="w-[18px] h-[18px] lg:w-[22px] lg:h-[22px]"
+                        />
+                      </span>
+                      <div className="flex flex-col">
+                        <span className="font-label text-label-sm uppercase text-amber tracking-wider">
+                          Event Date
+                        </span>
+                        <span className="font-title text-label-lg lg:text-title-lg font-bold text-ivory">
+                          {item.dateLabel}
                         </span>
                       </div>
-                    ))}
-                  </div>
+                    </div>
 
-                  {/* Info List */}
-                  <ul className="flex flex-col gap-gutter-xs lg:gap-gutter-sm pt-gutter-sm lg:pt-gutter-md border-t border-amber/20">
-                    {VENUE_CONFIG.infoItems.map((item) => (
-                      <li
-                        key={item.text}
-                        className="flex items-center gap-gutter-sm text-ivory"
-                      >
-                        <InfoListIcon type={item.icon} />
-                        <span className="font-body text-body-md text-ivory">
-                          {item.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </GlassCard>
-            </div>
-            <div
-              role="status"
-              className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-midnight/30 p-gutter-md text-center"
-            >
-              <div className="flex items-center gap-gutter-md rounded-2xl border border-amber/50 bg-midnight/90 px-5 py-4 sm:px-7 sm:py-5 text-left shadow-wine-lg backdrop-blur-md">
-                <span className="w-11 h-11 rounded-full bg-amber/15 border border-amber/40 text-amber flex items-center justify-center shrink-0">
-                  <MapPin aria-hidden="true" className="w-5 h-5" />
-                </span>
-                <div>
-                  <p className="font-label text-label-sm uppercase tracking-[0.18em] text-amber">
-                    Location announcement
-                  </p>
-                  <p className="font-display font-bold text-title-lg lg:text-headline-md leading-tight text-ivory">
-                    Venue details
-                  </p>
-                  <p className="font-body text-body-md text-ivory/70">
-                    Coming soon
-                  </p>
-                </div>
+                    <span className="inline-flex items-center rounded-full bg-midnight/60 border border-amber/35 px-3 lg:px-4 py-1 lg:py-1.5 font-label text-label-sm lg:text-label-lg text-amber tabular-nums shrink-0">
+                      {item.time}
+                    </span>
+                  </div>
+                ))}
               </div>
+
+              {/* Info List */}
+              <ul className="flex flex-col gap-gutter-xs lg:gap-gutter-sm pt-gutter-sm lg:pt-gutter-md border-t border-amber/20">
+                {VENUE_CONFIG.infoItems.map((item) => (
+                  <li
+                    key={item.text}
+                    className="flex items-center gap-gutter-sm text-ivory"
+                  >
+                    <InfoListIcon type={item.icon} />
+                    <span className="font-body text-body-md text-ivory">
+                      {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </GlassCard>
         </ScrollReveal>
 
         {/* Final CTA Banner */}

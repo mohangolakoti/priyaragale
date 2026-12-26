@@ -66,6 +66,10 @@ export function SponsorsSection() {
   const titleSponsors = SPONSORS_LIST.filter((s) => s.tier === "title");
   const associateSponsors = SPONSORS_LIST.filter((s) => s.tier === "associate");
   const partners = SPONSORS_LIST.filter((s) => s.tier === "partner");
+  const supportingSponsors = SPONSORS_LIST.filter(
+    (s) => s.tier === "supporting"
+  );
+  const contentSponsors = SPONSORS_LIST.filter((s) => s.tier === "content");
   const hasSponsors = SPONSORS_LIST.length > 0;
   const marqueeCopies = Array.from({ length: 6 }, (_, i) => i);
 
@@ -176,6 +180,42 @@ export function SponsorsSection() {
                     </span>
                     <div className="w-full flex flex-wrap justify-center items-center">
                       {partners.map((sponsor) => (
+                        <div
+                          key={sponsor.name}
+                          className="w-full max-w-[18rem]"
+                        >
+                          <SponsorLogoCard sponsor={sponsor} size="partner" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {supportingSponsors.length > 0 && (
+                  <div className="flex flex-col items-center gap-gutter-xs lg:gap-gutter-sm">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-amber">
+                      {SPONSORS_COPY.tierLabels.supporting}
+                    </span>
+                    <div className="w-full flex flex-wrap justify-center items-center">
+                      {supportingSponsors.map((sponsor) => (
+                        <div
+                          key={sponsor.name}
+                          className="w-full max-w-[18rem]"
+                        >
+                          <SponsorLogoCard sponsor={sponsor} size="partner" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {contentSponsors.length > 0 && (
+                  <div className="flex flex-col items-center gap-gutter-xs lg:gap-gutter-sm">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-amber">
+                      {SPONSORS_COPY.tierLabels.content}
+                    </span>
+                    <div className="w-full flex flex-wrap justify-center items-center">
+                      {contentSponsors.map((sponsor) => (
                         <div
                           key={sponsor.name}
                           className="w-full max-w-[18rem]"

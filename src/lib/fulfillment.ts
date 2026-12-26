@@ -59,7 +59,7 @@ export async function fulfillPaidOrder(
     const filePath = ticket.pdf_path || `${order.id}/${ticket.serial ?? ticket.id}.pdf`;
     let pdfBuffer: Buffer | null = null;
 
-    if (!ticket.pdf_path) {
+    if (!ticket.pdf_path || needEmail) {
       pdfBuffer = await generateTicketPdf(ticket);
 
       const { error: uploadErr } = await supabase.storage
@@ -81,16 +81,6 @@ export async function fulfillPaidOrder(
             `Failed to save PDF path for ticket ${ticket.id}: ${updatePdfErr.message}`
           );
         }
-      }
-    } else if (needEmail) {
-      // Download existing PDF if retrying email delivery
-      const { data: downloaded } = await supabase.storage
-        .from(bucket)
-        .download(ticket.pdf_path);
-      if (downloaded) {
-        pdfBuffer = Buffer.from(await downloaded.arrayBuffer());
-      } else {
-        pdfBuffer = await generateTicketPdf(ticket);
       }
     }
 

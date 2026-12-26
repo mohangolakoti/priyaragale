@@ -39,34 +39,20 @@ export async function GET(
     }
 
     const bucket = getTicketsBucket();
-    let pdfBuffer: Buffer | null = null;
+    const pdfBuffer = await generateTicketPdf(ticket);
+    const storagePath =
+      ticket.pdf_path || `${ticket.order_id}/${ticket.serial ?? ticket.id}.pdf`;
 
-    if (ticket.pdf_path) {
-      const { data: file } = await supabase.storage
-        .from(bucket)
-        .download(ticket.pdf_path);
-      if (file) {
-        pdfBuffer = Buffer.from(await file.arrayBuffer());
-      }
-    }
+    await supabase.storage.from(bucket).upload(storagePath, pdfBuffer, {
+      contentType: "application/pdf",
+      upsert: true,
+    });
 
-    // Regenerate on the fly if missing in Storage
-    if (!pdfBuffer) {
-      pdfBuffer = await generateTicketPdf(ticket);
-      const storagePath =
-        ticket.pdf_path || `${ticket.order_id}/${ticket.serial ?? ticket.id}.pdf`;
-
-      await supabase.storage.from(bucket).upload(storagePath, pdfBuffer, {
-        contentType: "application/pdf",
-        upsert: true,
-      });
-
-      if (!ticket.pdf_path) {
-        await supabase
-          .from("tickets")
-          .update({ pdf_path: storagePath })
-          .eq("id", ticket.id);
-      }
+    if (!ticket.pdf_path) {
+      await supabase
+        .from("tickets")
+        .update({ pdf_path: storagePath })
+        .eq("id", ticket.id);
     }
 
     const fileName = `${ticket.serial ?? ticket.id}.pdf`;
